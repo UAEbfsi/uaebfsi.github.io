@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VIpxtmnUXZhiXvBDmB3h17GGZln6N7woh7bXWQCKD9I=' 'sha256-G581bpgFf7yJYzsILmWyFqRSeP4NkrURtg2tcy+w03o=' https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://script.google.com https://script.googleusercontent.com https://www.gstatic.com https://cdnjs.cloudflare.com https://push.test; frame-src 'self' https://*.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VIpxtmnUXZhiXvBDmB3h17GGZln6N7woh7bXWQCKD9I=' 'sha256-zz4LugXfft97U6HK92Or6uFK3ovnUqqGUkW9wpnZr5Y=' https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://script.google.com https://script.googleusercontent.com https://www.gstatic.com https://cdnjs.cloudflare.com https://push.test; frame-src 'self' https://*.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="SPMS UAE: spare parts for ATM and CDM field service · CNS Middle East">
 <link rel="manifest" href="manifest.webmanifest">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SPMS UAE">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="spms-build" content="20261220010553">
+<meta name="spms-build" content="20261227145718">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js">
@@ -547,6 +547,19 @@ select.inp { appearance: none; background-image: linear-gradient(45deg, transpar
 .sentcard > b { font-family: var(--font-display); font-size: 20px; }
 .sentcard .em-ic.off { background: var(--fill); color: var(--ink-3); }
 .alert.wrap .s { white-space: normal; overflow: visible; }
+/* Where the engineers are (20 Dec 2026): the OpenStreetMap map and the list under it */
+.wmap { position: relative; max-width: 760px; border-radius: var(--r-sm); overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); }
+.wmap svg { display: block; width: 100%; height: auto; }
+.wmap .wbg { fill: var(--surface-2); }
+.wpin circle { fill: var(--ink-3); stroke: #fff; stroke-width: 3; }
+.wpin.live circle { fill: var(--ok); }
+.wpin text { font: 700 18px var(--font-body); fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.wcredit { position: absolute; right: 0; bottom: 0; background: rgba(255,255,255,.85); color: #333; font-size: 11px; padding: 2px 6px; border-top-left-radius: 6px; text-decoration: none; }
+.wlist { display: flex; flex-direction: column; gap: 6px; }
+.wrow { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
+.wrow .main { flex: 1; min-width: 0; } .wrow b { display: block; font-size: 14px; } .wrow .s { display: block; font-size: 12.5px; color: var(--ink-2); }
+.wrow a { flex: none; font-size: 13px; font-weight: 600; }
+.wdot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ink-3); } .wrow.live .wdot { background: var(--ok); }
 /* toast */
 .toast { position: absolute; left: 16px; right: 16px; bottom: calc(100px + env(safe-area-inset-bottom, 0px)); z-index: 30; background: var(--ink); color: var(--surface); border-radius: 18px; padding: 14px 16px; font-weight: 500; font-size: 14.5px; box-shadow: 0 16px 40px -10px rgba(0,0,0,.5); display: flex; gap: 10px; align-items: center; transform: translateY(16px); opacity: 0; transition: all .22s; pointer-events: none; }
 .app.out .toast { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
@@ -598,6 +611,11 @@ table.tbl { border-collapse: collapse; width: 100%; font-size: 13px; font-varian
 .fitr .tbl td.r { white-space: nowrap; overflow-wrap: normal; }   /* a number keeps its digits together */
 .fitr .tbl td:not(.r):not(.mono) { min-width: 6em; }   /* a text column keeps room for a whole word or name */
 .fitr .tbl td.hubq { white-space: normal; }
+.vhstock table.tbl { table-layout: fixed; width: 100%; }   /* Van & hub stock (20 Dec 2026): the same column widths in every block */
+.vhstock .tbl th:nth-child(1) { width: 28%; }
+.vhstock .tbl th:nth-child(3) { width: 26%; }   /* Serial No (21 Dec 2026) */
+.vhstock .tbl th:nth-child(4) { width: 13%; text-align: right; }
+.fitr .vhstock .tbl td.mono { white-space: normal; overflow-wrap: anywhere; }   /* a long part or serial number wraps inside its cell on a phone */
 .fitr .spio .tbl td { min-width: 0; }
 .fitr .tbl td.wrap { min-width: 0; }
 /* the repair description in the Workshop reports (16 Dec 2026): room to read it; on a phone it takes the whole row */
@@ -605,10 +623,12 @@ table.tbl { border-collapse: collapse; width: 100%; font-size: 13px; font-varian
 .fitr .tbl td.mono { font-size: 11px; white-space: nowrap; overflow-wrap: normal; }   /* part numbers, serial numbers and references stay whole */
 .fitr .spio .tbl td.mono { white-space: normal; overflow-wrap: anywhere; }   /* Spare parts out and in keeps its set column widths (10 Dec 2026) */
 .spio table.tbl { table-layout: fixed; }
-.spio .tbl th:nth-child(1) { width: 8.5%; } .spio .tbl th:nth-child(2), .spio .tbl th:nth-child(3) { width: 9.5%; }
-.spio .tbl th:nth-child(4), .spio .tbl th:nth-child(5) { width: 8%; } .spio .tbl th:nth-child(6) { width: 9%; }
-.spio .tbl th:nth-child(7), .spio .tbl th:nth-child(8), .spio .tbl th:nth-child(10) { width: 7.5%; }
-.spio .tbl th:nth-child(9) { width: 7%; } .spio .tbl th:nth-child(11) { width: 6.5%; } .spio .tbl th:nth-child(12) { width: 11.5%; }
+/* 20 Dec 2026: 13 columns (Chargeable last; in Chargeable cases, Status last) */
+.spio .tbl th:nth-child(1) { width: 8%; } .spio .tbl th:nth-child(2) { width: 8.5%; } .spio .tbl th:nth-child(3) { width: 9%; }
+.spio .tbl th:nth-child(4), .spio .tbl th:nth-child(5) { width: 7.5%; } .spio .tbl th:nth-child(6) { width: 8.5%; } .spio .tbl th:nth-child(7) { width: 7.5%; }
+.spio .tbl th:nth-child(8), .spio .tbl th:nth-child(10) { width: 7%; }
+.spio .tbl th:nth-child(9) { width: 6.5%; } .spio .tbl th:nth-child(11) { width: 6%; } .spio .tbl th:nth-child(12) { width: 10%; } .spio .tbl th:nth-child(13) { width: 7%; }
+.spio.chg .tbl th:nth-child(12) { width: 9%; } .spio.chg .tbl th:nth-child(13) { width: 8%; }
 @container (max-width: 879px) {
   .fitr .t-wide table.tbl, .fitr .t-wide .tbl tbody { display: block; }
   .fitr .t-wide .tbl thead { display: none; }
@@ -1158,7 +1178,9 @@ const FIX_REASONS = ['Wrong entry', 'Count difference', 'Other'];
 const DELIVERY = [['driver', 'By driver'], ['collect', 'Engineer collects'], ['courier', 'By courier']];
 /* Pick and dispatch only: the driver takes the part to the courier company Stock chose, then adds the photo of the courier
    receipt (14 Nov 2026) */
-const DELIVERY_DC = DELIVERY.concat([['drvcour', 'Driver & courier']]);
+/* Engineer & courier (27 Dec 2026, Mohamed): during on-call there is no driver, so Stock picks a Dubai engineer, who takes
+   the part to the courier Stock chose and adds the photo of the courier receipt, as the driver does */
+const DELIVERY_DC = DELIVERY.concat([['drvcour', 'Driver & courier'], ['engcour', 'Engineer & courier']]);
 /* a customer's repaired part going back to the customer (16 Nov 2026) */
 const DELIVERY_CUST = [['driver', 'By driver'], ['collect', 'Customer collects'], ['courier', 'By courier']];
 /* a part the Workshop added: back to stock (e.g. from a scrapped machine), or a customer's part sent in for repair */
@@ -1195,6 +1217,8 @@ const ST = {
   REPL_CONF: { label: 'Refill on the way to the hub', tone: 'info', who: 'TECH', next: 'Confirm it arrived at your hub' },
   /* Driver & courier: Stock gave the part to the driver, who hands it to the courier and adds the receipt photo */
   DRV_COUR: { label: 'With the driver · to hand to the courier', tone: 'info', who: 'DRIVER', next: 'Hand it to the courier' },
+  /* Engineer & courier (27 Dec 2026): Stock gave the part to a Dubai engineer (carrierId), who hands it to the courier */
+  ENG_COUR: { label: 'With an engineer · to hand to the courier', tone: 'info', who: 'TECH', next: 'Hand it to the courier' },
   /* The faulty part can go back to the Dubai Main Hub by driver instead of the engineer taking it. */
   DRV_RET_PICK: { label: 'Faulty part · waiting for the driver', tone: 'warn', who: 'DRIVER', next: 'Collect the faulty part' },
   DRV_RET_GO: { label: 'Faulty part on the way to Stock', tone: 'info', who: 'DRIVER', next: 'Deliver it to Stock' },
@@ -1254,7 +1278,7 @@ const stWho = j => (ST[j.status] || ST.CLOSED).who;
 
 /* ---------- live state ---------- */
 const UI = { shared: 'connecting', uid: null, tab: 'todo', sheet: null, store: 'connecting', canWrite: null, q: '', wq: '', filter: 'open', invLoc: 'ALL', iq: '', drafts: {}, report: 'dash', traceq: '', auditq: '', consBy: 'customer', jobLimit: PAGE, tabId: 'T' + Math.random().toString(36).slice(2, 10), lastWrite: {}, opener: null };
-let JOBS = [], JOBS_OPEN = [], JOBS_RECENT = [], ALL_LOADED = false;
+let JOBS = [], JOBS_OPEN = [], JOBS_RECENT = [], JOBS_CARRY = [], ALL_LOADED = false;
 let PARTS = {}, LINES = [], ADJ = [], LEGACY = [];
 let SETTINGS = { rate: DEFAULT_RATE }, POLICY = { autoMaxValue: 100, autoMaxQty: 5 };
 const DATAV = { jobs: 0, inv: 0, set: 0, led: 0 };
@@ -1424,7 +1448,7 @@ const SLA_STEPS = [
   { k: 'wsl', label: 'Approve a Workshop part', who: 'Workshop Team Leader', kind: 'one', def: [1] },
   { k: 'tm', label: 'Technical Manager approval', who: 'Technical Manager', kind: 'one', def: [1] },
   { k: 'stock', label: 'Pick and dispatch', who: 'Stock', kind: 'urg', def: [1, 0] },
-  { k: 'drv', label: 'Hand the part to the courier', who: 'Driver', kind: 'one', def: [1] },
+  { k: 'drv', label: 'Hand the part to the courier', who: 'Driver or engineer', kind: 'one', def: [1] },   /* Engineer & courier too (27 Dec 2026) */
   { k: 'rcv', label: 'Confirm receipt', who: 'Engineer', kind: 'hub', def: [1, 4] },
   { k: 'act', label: 'Record the action taken', who: 'Engineer', kind: 'one', def: [3] },
   { k: 'rret', label: 'Confirm the return received', who: 'Stock', kind: 'hub', def: [1, 3] },
@@ -1456,7 +1480,7 @@ function slaKey(j) {
     case 'TL': return j.type === 'wsadd' ? 'wsl' : j.type === 'van' ? 'tlx' : 'tl';   /* a Workshop part: the Workshop Team Leader (25 Nov 2026) */
     case 'TM': return 'tm';
     case 'STOCK': return 'stock';
-    case 'DRV_PICK': case 'DRV_GO': case 'DRV_COUR': case 'DRV_RET_PICK': case 'DRV_RET_GO': case 'REPL_GO': return 'drv';
+    case 'DRV_PICK': case 'DRV_GO': case 'DRV_COUR': case 'ENG_COUR': case 'DRV_RET_PICK': case 'DRV_RET_GO': case 'REPL_GO': return 'drv';
     case 'DISPATCHED': case 'USE_OK': return 'rcv';
     case 'RECEIVED': case 'VAN_OK': return 'act';
     case 'RETURNING': return 'rret';
@@ -1516,7 +1540,8 @@ function slaState(j, c) {
   if (hold && hold.ok) stage = 'hold';
   else if (today === due) stage = 'due';
   else if (today > due) { stage = today >= esc ? 'esc' : 'late'; late = Math.max(1, slaCount(due, today, hol)); }
-  return { k, step, who: SLA_WHO[k], start, days: n, due, breach, esc, stage, late, hold };
+  /* Engineer & courier (27 Dec 2026): the engineer Stock picked (j.carrierId) must act, not the driver */
+  return { k, step, who: j.status === 'ENG_COUR' ? 'CARRIER' : SLA_WHO[k], start, days: n, due, breach, esc, stage, late, hold };
 }
 const slaIsLate = x => !!x && (x.stage === 'late' || x.stage === 'esc');
 /* a day for people: "Mon 23 Nov" */
@@ -1860,6 +1885,10 @@ function subscribeAll() {
   unsubAll(); for (const k of Object.keys(ready)) ready[k] = false;
   unsubs.jobsOpen = api.sub('jobs', { where: jobScope().concat([['open', '==', true]]), limit: 1000 }, list => { JOBS_OPEN = list; ready.jobsOpen = true; mergeJobs(); });
   subRecent();
+  /* Engineer & courier (27 Dec 2026): a part Stock gave this engineer to take to the courier is on another engineer's
+     request, so an engineer who loads only his own requests also loads these (only while they wait for him) */
+  if (techOnly()) unsubs.jobsCarry = api.sub('jobs', { where: [['carrierId', '==', UI.profile.id], ['status', '==', 'ENG_COUR']], limit: 100 }, list => { JOBS_CARRY = list; mergeJobs(); }, e => console.warn('carrier jobs', e));
+  else JOBS_CARRY = [];
   unsubs.parts = api.sub('parts', { limit: 1000 }, list => { const m = {}; for (const p of list) if (p.pn) m[normPN(p.pn)] = p; PARTS = m; ready.parts = true; DATAV.inv++; afterLoad(); });
   const setLines = (all, capped) => {
     LINES = all.filter(l => l.pn && l.loc).map(l => Object.assign(l, { key: l.id, pn: normPN(l.pn) })).sort((a, c) => cmpVal(a.pn, c.pn) || cmpVal(a.loc, c.loc) || cmpVal(a.sn, c.sn));
@@ -1890,6 +1919,7 @@ function subscribeAll() {
     ready.settings = true; DATAV.set++; afterLoad();
   });
   unsubs.stock = api.sub('stock', { limit: 1000 }, list => { LEGACY = list; ready.stock = true; afterLoad(); });
+  whereSub(); setTimeout(() => whereTick(), 2500);   /* where the engineers are (20 Dec 2026): the dashboard reads, an engineer's phone sends */
   /* Firebase build: the staff list lives in the database (the Team Leader adds people), so every screen that lists
      engineers reads it from there */
   if (api.kind === 'firebase') unsubs.users = api.sub('users', { limit: 1000 }, list => {
@@ -1932,6 +1962,7 @@ function mergeJobs() {
   for (const j of (ARCHIVE || [])) m.set(j.id, j);
   for (const j of JOBS_RECENT) m.set(j.id, j);
   for (const j of JOBS_OPEN) m.set(j.id, j);
+  for (const j of JOBS_CARRY) if (!m.has(j.id) || (+j.updatedAt || 0) >= (+m.get(j.id).updatedAt || 0)) m.set(j.id, j);
   const list = [...m.values()].filter(j => j.status && (j.pn || j.type === 'svc')).map(normJob).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   notifyChanges(list); JOBS = list; DATAV.jobs++; afterLoad();
 }
@@ -2118,6 +2149,24 @@ const levelOf = (q, mn, mx) => mn && q < mn ? 'low' : mx && q > mx ? 'over' : mn
 
 /* ---------- stock lines ---------- */
 async function snInStock(sn) { sn = normSN(sn); if (!sn) return null; const r = await api.query('lines', { where: [['sn', '==', sn]], limit: 1 }); return r[0] || null; }
+/* 22 Dec 2026 (Mohamed, SN 10000919698): a serial number Stock types for a part it sends must not already be on a stock line
+   (it stayed at the hub while the part went out, and the engineer then could not confirm it), and Stock can't receive a
+   serial number that is on its way to an engineer or a hub. */
+function typedSnInStock(sn, pn, picked, listed) {
+  const l = LINES.find(x => normSN(x.sn) === sn); if (!l) return;
+  if ((picked || []).includes(l.key)) throw E(`Serial number ${sn} is already picked from the list. Don't type it as well.`);
+  if ((listed || []).includes(l.key)) throw E(`Serial number ${sn} is in the inventory (${locName(l.loc)}). Pick it from the list instead of typing it.`);
+  throw E(`Serial number ${sn} is already in the inventory (${locName(l.loc)}${normPN(l.pn) === normPN(pn) ? '' : ', part ' + l.pn}). Sort that out first.`);
+}
+const ON_THE_WAY = ['DRV_COUR', 'ENG_COUR', 'DISPATCHED', 'REPL_CONF'];
+function snOnTheWay(sn) {
+  sn = normSN(sn); if (!sn) return null;
+  return JOBS.find(j => j.open !== false && ON_THE_WAY.includes(j.status) && ((j.dispatch && j.dispatch.items) || []).some(t => normSN(t.sn) === sn)) || null;
+}
+function onTheWayMsg(sn, j) {
+  const to = j.type === 'hubrep' ? HUB_NAME[j.to] || j.to : j.forHub ? `${j.techName} (${HUB_NAME[j.hub] || j.hub} shelf)` : j.techName;
+  return `Serial number ${sn} is on its way to ${to} (request ${j.id}). It can't be received into stock.`;
+}
 function lineBase(loc, pn, o, a) {
   const base = { loc, pn, name: o.name || partName(pn), cond: o.cond || 'New', bin: o.bin || '', note: o.note || '', source: o.source || '', addedAt: Date.now(), addedBy: (a || actor()).by };
   if (isVan(loc)) base.techName = techName(loc.slice(4));
@@ -2187,6 +2236,7 @@ async function receiveParts(d) {
   if (sns.length && sns.length !== qty) throw E(`Quantity is ${qty} but you listed ${sns.length} serial number${sns.length === 1 ? '' : 's'}.`);
   let price = null; if (d.price !== '' && d.price != null) { price = +d.price; if (!(price >= 0)) throw E('Unit price must be 0 or more.'); }
   for (const sn of sns) { const dup = await snInStock(sn); if (dup) throw E(`Serial number ${sn} is already in the inventory (${locName(dup.loc)}).`); }
+  for (const sn of sns) { const w = snOnTheWay(sn); if (w) throw E(onTheWayMsg(sn, w)); }
   const p = part(pn); const patch = {};
   if (!PARTS[pn] || p.name !== name) patch.name = name;
   if (price != null && price !== +p.price) patch.price = price;
@@ -2372,6 +2422,9 @@ const MAIN_HUB = 'DMH', OUT_HUBS = ['FH', 'AH'];
 const isOutHub = h => OUT_HUBS.includes(h);
 /* Stock sends parts to the vans of Dubai engineers only; engineers at the regional hubs use their hub's shelf */
 const vanTechs = () => techList().filter(t => (engHub(t.id) || MAIN_HUB) === MAIN_HUB);
+/* Engineer & courier (27 Dec 2026): the Dubai engineers Stock can pick to take a part to the courier (staff with the
+   Engineer role at the Dubai Main Hub) */
+const courierEngs = () => ACCOUNTS.filter(a => a.role === 'TECH' && (engHub(a.id) || MAIN_HUB) === MAIN_HUB).map(a => ({ id: a.id, name: a.name })).sort((a, c) => cmpVal(a.name, c.name));
 /* Only Dubai engineers have a van. An engineer at a regional hub uses his hub's shelf instead ("My hub"): he asks Stock
    to top it up ("For my hub"), and a part he keeps goes onto that shelf. */
 const hasVan = id => (engHub(id) || MAIN_HUB) === MAIN_HUB;
@@ -2415,7 +2468,7 @@ function myTurn(j, me) {
   if (j.type === 'wsadd' && j.status === 'TL') return isWsLead(me);   /* a part the Workshop added: only the Workshop Team Leader approves it (25 Nov 2026) */
   if (stWho(j) === 'TM') return isTM(me);
   if (stWho(j) !== me.role) return false;
-  if (me.role === 'TECH') return j.techId === me.id;
+  if (me.role === 'TECH') return j.status === 'ENG_COUR' ? j.carrierId === me.id : j.techId === me.id;   /* Engineer & courier: the engineer Stock picked (27 Dec 2026) */
   return inMyHub(stepHub(j), me) && isOwner(stepOwner(j), me);
 }
 function must(j, status, role) {
@@ -2425,7 +2478,8 @@ function must(j, status, role) {
   if (!j) throw E('This request no longer exists.');
   const ok = Array.isArray(status) ? status.includes(j.status) : j.status === status;
   if (!ok) throw E(`This request has moved on (${stLabel(j)}). Close and reopen it.`);
-  if (role === 'TECH' && j.techId !== me.id) throw E('This is another engineer’s request.');
+  if (role === 'TECH' && j.status === 'ENG_COUR') { if (j.carrierId !== me.id) throw E('Another engineer takes this part to the courier.'); }
+  else if (role === 'TECH' && j.techId !== me.id) throw E('This is another engineer’s request.');
   if (role !== 'TECH' && role !== 'TM') {
     if (!inMyHub(stepHub(j), me)) throw E(`This request belongs to ${HUB_NAME[stepHub(j)] || stepHub(j)}.`);
     const o = stepOwner(j); if (!isOwner(o, me)) throw E(`${o.name || 'Someone else'} is handling this one.`);
@@ -2689,6 +2743,7 @@ function dispatchPlan(j, d) {
   if (avail.length) {
     const keys = (d.items || []).filter(k => avail.some(l => l.key === k));
     if (!keys.length) throw E('Pick the part(s) to send from the inventory list.');
+    for (const sn of typed) typedSnInStock(sn, j.pn, keys, avail.map(l => l.key));
     const plan = []; let left = need, bulkNeed = 0;
     for (const k of keys) { if (left <= 0) break; const l = avail.find(x => x.key === k); const n = Math.min(qtyOf(l), left); plan.push({ key: k, qty: n, loc: l.loc, sn: l.sn }); if (!l.sn) bulkNeed += n; left -= n; }
     const send = need - left;
@@ -2703,6 +2758,7 @@ function dispatchPlan(j, d) {
   }
   if (!typed.length) throw E('Enter the serial number of the part you are sending. A part can’t be sent without one.');
   if (typed.length > need) throw E(`You listed ${typed.length} serial numbers but only ${need} are approved.`);
+  for (const sn of typed) typedSnInStock(sn, j.pn);
   const send = typed.length;
   return { need, send, rest: need - send, plan: [], manual: true, sns: typed, typed, from };
 }
@@ -2720,7 +2776,7 @@ function assignSns(taken, typed) {
 /* Stock says how each part goes (required): a driver takes it (driver name optional), the engineer collects it at Stock,
    or a courier takes it (Aramex, DHL, Emirates Post, FedEx or another company) with a photo of the courier receipt (required) */
 const DELIV_MSG = 'Choose the delivery method: by driver, the engineer collects it, or by courier.';
-const DELIV_MSG_DC = 'Choose the delivery method: by driver, the engineer collects it, by courier, or driver & courier.';
+const DELIV_MSG_DC = 'Choose the delivery method: by driver, the engineer collects it, by courier, driver & courier, or engineer & courier.';
 const RCPT_MAX = 1;   /* one photo of the courier receipt */
 const oneLine = (v, n) => String(v || '').trim().replace(/\s+/g, ' ').slice(0, n || 60);
 function companyOf(d) {
@@ -2738,8 +2794,12 @@ function courierOf(d) { const company = companyOf(d); return { company, receipt:
    recorded as the collector. dc: Pick and dispatch also offers "Driver & courier" (Stock picks the courier company;
    the driver adds the receipt photo later, so none is needed here). */
 function deliveryOf(d, who, dc) {
-  const v = d && d.deliv; if (!['driver', 'collect', 'courier'].concat(dc ? ['drvcour'] : []).includes(v)) throw E(dc ? DELIV_MSG_DC : DELIV_MSG);
+  const v = d && d.deliv; if (!['driver', 'collect', 'courier'].concat(dc ? ['drvcour', 'engcour'] : []).includes(v)) throw E(dc ? DELIV_MSG_DC : DELIV_MSG);
   if (v === 'drvcour') { const company = companyOf(d); return { delivery: v, driver: '', company, receipt: [], courier: `Driver & courier · ${company}` }; }
+  if (v === 'engcour') {   /* Engineer & courier (27 Dec 2026): the Dubai engineer Stock picks; he adds the receipt photo later */
+    const e = courierEngs().find(t => t.id === d.ceng); if (!e) throw E('Choose the engineer who takes it to the courier.');
+    const company = companyOf(d); return { delivery: v, driver: e.name, carrierId: e.id, carrier: e.name, company, receipt: [], courier: `Engineer & courier · ${e.name} · ${company}` };
+  }
   if (v === 'courier') { const c = courierOf(d); return { delivery: v, driver: '', company: c.company, receipt: c.receipt, courier: 'By courier · ' + c.company }; }
   if (v === 'driver') return { delivery: v, driver: '', courier: 'By driver' };
   const name = oneLine(who);
@@ -2765,18 +2825,20 @@ function checkDispatch(j, d) {
 }
 async function stockDispatch(id, d) {
   return jobStep(id, ['STOCK', 'REPL'], 'STOCK', async (j, me) => {
-    const dv = deliveryOf(d, j.techName, true), p = dispatchPlan(j, d), refill = j.type === 'hubrep', dc = dv.delivery === 'drvcour', then = refill ? 'REPL_CONF' : 'DISPATCHED';
+    const dv = deliveryOf(d, j.techName, true), p = dispatchPlan(j, d), refill = j.type === 'hubrep', dc = dv.delivery === 'drvcour', ec = dv.delivery === 'engcour', then = refill ? 'REPL_CONF' : 'DISPATCHED';
     let items, taken = null;
+    for (const sn of p.typed || []) { const dup = await snInStock(sn); if (dup && !(p.plan || []).some(x => x.key === (dup.key || dup.id))) throw E(`Serial number ${sn} is already in the inventory (${locName(dup.loc)}). Pick it from the list, or sort that out first.`); }
     if (p.manual) items = p.noSn ? [{ pn: normPN(j.pn), name: j.desc || partName(j.pn), sn: '', noSn: true, qty: p.send, from: p.from, cond: 'Not in inventory', price: +part(j.pn).price || 0 }]
       : p.sns.map(sn => ({ pn: normPN(j.pn), name: j.desc || partName(j.pn), sn, qty: 1, from: p.from, cond: 'Not in inventory', price: +part(j.pn).price || 0 }));
     else { taken = await takeMany(p.plan); items = assignSns(taken, p.typed); if (p.noSn) items = items.map(t => t.sn ? t : Object.assign({}, t, { noSn: true })); }
     try {
       const now = Date.now(), courier = dv.courier, ref = (d.ref || '').trim() || 'DSP-' + id.slice(-6);
       const sns = items.map(unitTxt).join(', '), from = [...new Set(items.map(t => t.from))].join(' + ');
-      const extra = { dispatch: Object.assign({ by: me.name, at: now, items, sn: sns, from, ref }, dv, dc ? { then } : {}) };
+      const extra = { dispatch: Object.assign({ by: me.name, at: now, items, sn: sns, from, ref }, dv, dc || ec ? { then } : {}) };
+      if (ec) extra.carrierId = dv.carrierId;   /* Engineer & courier: the engineer's To do and the security rules find it by this */
       let childId = null;
       if (p.rest > 0) { childId = `${j.id}-B${(j.backorders || []).length + 1}`; extra.backorders = (j.backorders || []).concat([childId]); }
-      const doc = nextDoc(j, me, dc ? 'DRV_COUR' : then, dc ? 'Given to the driver for the courier' : dv.delivery === 'collect' ? (j.type === 'rep' ? 'Restock ready to collect' : refill ? 'Refill ready to collect' : 'Ready to collect at Stock') : j.type === 'rep' ? 'Restock sent to van' : refill ? 'Refill sent to the hub' : 'Dispatched by Stock', `${p.send} of ${p.need} · from ${from} · ${sns} · ${courier} · ${ref}${p.manual ? '' : ' · removed from inventory'}${childId ? ` · back-order ${childId} for ${p.rest}` : ''}`, extra);
+      const doc = nextDoc(j, me, dc ? 'DRV_COUR' : ec ? 'ENG_COUR' : then, dc ? 'Given to the driver for the courier' : ec ? `Given to ${dv.carrier} for the courier` : dv.delivery === 'collect' ? (j.type === 'rep' ? 'Restock ready to collect' : refill ? 'Refill ready to collect' : 'Ready to collect at Stock') : j.type === 'rep' ? 'Restock sent to van' : refill ? 'Refill sent to the hub' : 'Dispatched by Stock', `${p.send} of ${p.need} · from ${from} · ${sns} · ${courier} · ${ref}${p.manual ? '' : ' · removed from inventory'}${childId ? ` · back-order ${childId} for ${p.rest}` : ''}`, extra);
       if (childId) {
         const child = Object.assign(cleanCopy(j), { id: childId, parent: j.id, backorder: true, qty: p.rest, qtyApproved: p.rest, status: refill ? 'REPL' : 'STOCK', open: true, createdAt: now, updatedAt: now, updatedBy: me.name, dispatch: null, history: [{ at: now, by: me.name, role: 'Stock', action: 'Back-order created', note: `${p.rest} of ${p.need} still to send (from ${j.id})` }] });
         await saveJob(child);
@@ -2791,6 +2853,14 @@ async function stockDispatch(id, d) {
    Then it is on the way, as if Stock had sent it by courier. */
 async function driverCourier(id, d) {
   return jobStep(id, 'DRV_COUR', 'DRIVER', async (j, me) => {
+    const receipt = rcptOf(d), dp = j.dispatch || {}, then = dp.then || (j.type === 'hubrep' ? 'REPL_CONF' : 'DISPATCHED');
+    return saveJob(nextDoc(j, me, then, 'Handed to the courier', `${dp.company || 'Courier'} · receipt photo added`, { dispatch: Object.assign({}, dp, { receipt, handedBy: me.name, handedAt: Date.now() }) }));
+  });
+}
+/* Engineer & courier (27 Dec 2026): the Dubai engineer Stock picked hands the part to the courier Stock chose and adds the
+   photo of the courier receipt. Then it is on the way, as if Stock had sent it by courier. */
+async function engineerCourier(id, d) {
+  return jobStep(id, 'ENG_COUR', 'TECH', async (j, me) => {
     const receipt = rcptOf(d), dp = j.dispatch || {}, then = dp.then || (j.type === 'hubrep' ? 'REPL_CONF' : 'DISPATCHED');
     return saveJob(nextDoc(j, me, then, 'Handed to the courier', `${dp.company || 'Courier'} · receipt photo added`, { dispatch: Object.assign({}, dp, { receipt, handedBy: me.name, handedAt: Date.now() }) }));
   });
@@ -3457,7 +3527,7 @@ function legacyUndo(j) {
   if (h.action === 'Return sent to Stock' && j.status === 'RETURNING' && r.shippedAt && j.type !== 'ret')
     return Object.assign(e, { from: 'RETURN', part: { ret: { old: {}, none: RET_SENT.filter(k => r[k] !== undefined) } }, logT: ['Return sent'] });
   const dp = j.dispatch;
-  if (DSP_ACT.includes(h.action) && ['DISPATCHED', 'DRV_COUR', 'REPL_CONF'].includes(j.status) && dp && !j.receivedAt && h.role === 'Stock') {
+  if (DSP_ACT.includes(h.action) && ['DISPATCHED', 'DRV_COUR', 'ENG_COUR', 'REPL_CONF'].includes(j.status) && dp && !j.receivedAt && h.role === 'Stock') {
     const bo = Array.isArray(j.backorders) ? j.backorders : [], kid = bo.length && String(h.note || '').includes(bo[bo.length - 1]) ? bo[bo.length - 1] : '';
     if (kid) { if (bo.length > 1) e.old.backorders = bo.slice(0, -1); else e.none.push('backorders'); e.made = [{ id: kid, st: j.type === 'hubrep' ? 'REPL' : 'STOCK' }]; }
     e.none.push('dispatch');
@@ -4016,7 +4086,8 @@ const TABS = {
 const noVanMe = me => !!me && me.role === 'TECH' && !hasVan(me.id);
 const tabsFor = me => noVanMe(me) ? TABS.TECH.map(t => t[0] === 'van' ? ['van', 'My hub', 'hub'] : t) : isWsLead(me) ? TABS.WS.concat([['rep', 'Reports', 'chart'], ['cfg', 'Settings', 'gear']]) : TABS[me.role];
 const quickFor = me => noVanMe(me) ? [['sheet', 'new', 'plus', 'New request', 1], SVC_QA, ['tab', 'van', 'hub', 'My hub'], ['tab', 'all', 'list', 'My requests']] : QUICK[me.role] || [];
-function myJobs(me) { return me.role === 'TECH' ? JOBS.filter(j => j.techId === me.id) : me.role === 'WS' ? JOBS.filter(j => wsSees(j, me)) : JOBS; }
+/* an engineer: his own requests, and a part Stock gave him to take to the courier (Engineer & courier, 27 Dec 2026) */
+function myJobs(me) { return me.role === 'TECH' ? JOBS.filter(j => j.techId === me.id || (j.status === 'ENG_COUR' && j.carrierId === me.id)) : me.role === 'WS' ? JOBS.filter(j => wsSees(j, me)) : JOBS; }
 /* the Workshop sees the parts sent to it (at once, since 6 Dec 2026), every part the Workshop accepted, and the parts it
    added itself (waiting for the Workshop Team Leader, or rejected). Every Workshop member sees every accepted part, not
    only the ones he accepted (Mohamed, 30 Nov 2026). The Workshop Team Leader also sees every added part (16 Nov 2026). */
@@ -4074,7 +4145,7 @@ function render() {
   $('#tabs').insertAdjacentHTML('afterbegin', `<div class="side-head"><img src="${CNS_MARK}" alt="CNS"><span>SPMS UAE<small>Spare parts management</small></span></div>`);
   $('#tabs').insertAdjacentHTML('beforeend', `<div class="side-foot"><img src="${CNS_LOGO}" alt="CNS Middle East · Your Innovation &amp; Technology Partner"></div>`);
   if (!UI.loaded) { scr.innerHTML = `<div class="splash"><span class="logo">${LOGO}</span><b>Loading SPMS…</b></div>`; return; }
-  let body = pageTitle(me) + storeBanner();
+  let body = pageTitle(me) + storeBanner() + whereBanner(me);
   if (UI.tab === 'db') body += dbView(me);
   else if (UI.tab === 'rep') body += reportsView(me);
   else if (UI.tab === 'cfg') body += wsCfgView(me);
@@ -4157,7 +4228,7 @@ function storeBanner() {
 
 /* ---------- request cards ---------- */
 function steps(j) {
-  const r = j.ret || {}, w = j.ws || {}, dc = j.dispatch && j.dispatch.delivery === 'drvcour' ? [['Handed to the courier', !!j.dispatch.handedAt]] : [];   /* Driver & courier */
+  const r = j.ret || {}, w = j.ws || {}, dc = j.dispatch && ['drvcour', 'engcour'].includes(j.dispatch.delivery) ? [['Handed to the courier', !!j.dispatch.handedAt]] : [];   /* Driver & courier, Engineer & courier */
   if (j.type === 'rep') return [['Restock raised', true], ['Approved', ['STOCK', 'DISPATCHED'].includes(j.status) || !!j.dispatch], ['Sent to the van', !!j.dispatch]].concat(dc, [['Received into the van', j.status === 'CLOSED' && !!j.receivedAt]]);
   if (j.type === 'hubrep' && j.xfer) return [['Sent by the Dubai Main Hub', true], ['Arrived at ' + (HUB_NAME[j.to] || j.to), j.status === 'CLOSED']];
   if (j.type === 'hubrep') return [['Refill raised', true], ['Sent by the Dubai Main Hub', !!j.dispatch]].concat(dc, [['Arrived at ' + (HUB_NAME[j.to] || j.to), j.status === 'CLOSED']]);
@@ -4204,7 +4275,7 @@ function jobMeta(j, me) {
   return `${me.role !== 'TECH' ? esc(j.techName) + ' · ' : ''}<span class="mono">${esc(j.scn)}</span> · ${esc(j.machine)}${j.customer ? ' · ' + esc(j.customer) : ''}`;
 }
 /* one icon per step, so a list can be read at a glance */
-const ST_IC = { SC_CONF: 'wallet', TL: 'check', STOCK: 'box', VAN_OK: 'van', DISPATCHED: 'truck', DRV_COUR: 'truck', RECEIVED: 'wrench', RETURN: 'ret', RETURNING: 'truck', ATHUB: 'hub', WORKSHOP: 'wrench', REPAIRING: 'gear', REPAIRED: 'check', TO_CUST: 'truck', CLOSED: 'check', REJECTED: 'ban', CANCELLED: 'ban' };
+const ST_IC = { SC_CONF: 'wallet', TL: 'check', STOCK: 'box', VAN_OK: 'van', DISPATCHED: 'truck', DRV_COUR: 'truck', ENG_COUR: 'truck', RECEIVED: 'wrench', RETURN: 'ret', RETURNING: 'truck', ATHUB: 'hub', WORKSHOP: 'wrench', REPAIRING: 'gear', REPAIRED: 'check', TO_CUST: 'truck', CLOSED: 'check', REJECTED: 'ban', CANCELLED: 'ban' };
 function jobRow(j, me) {
   const mine = myTurn(j, me), late = isLate(j);
   const tone = late ? 'bad' : !isOpenStatus(j.status) ? (j.status === 'CLOSED' ? 'ok' : j.status === 'REJECTED' ? 'bad' : '') : (ST[j.status] || {}).tone || '';
@@ -4655,8 +4726,16 @@ const chargeField = d => fld('Chargeable case', segBtns(d, 'charge', [['', 'No']
 function deliveryField(d, who, dc) {
   who = who ? esc(who) : who;   /* a name goes into the hint as text, never as markup (security review, 7 Dec 2026) */
   const hint = d.deliv === 'collect' ? `${who || 'The engineer'} collects it from Stock and confirms in SPMS. Collector: ${who || 'the engineer'}.` : d.deliv === 'driver' ? `A driver takes it to ${who || 'the engineer'}, who confirms in SPMS.` : d.deliv === 'courier' ? `A courier takes it to ${who || 'the engineer'}, who confirms in SPMS.`
-    : d.deliv === 'drvcour' && dc ? `A driver takes it to the courier and adds the photo of the courier receipt. The courier takes it to ${who || 'the engineer'}, who confirms in SPMS.` : dc ? 'Required: by driver, the engineer collects it, by courier, or driver & courier.' : 'Required: by driver, the engineer collects it, or by courier.';
-  return fld('Delivery method *', segBtns(d, 'deliv', dc ? DELIVERY_DC : DELIVERY), hint) + (d.deliv === 'courier' ? courierFields(d) : d.deliv === 'drvcour' && dc ? companyFields(d) : '');
+    : d.deliv === 'drvcour' && dc ? `A driver takes it to the courier and adds the photo of the courier receipt. The courier takes it to ${who || 'the engineer'}, who confirms in SPMS.`
+    : d.deliv === 'engcour' && dc ? `The engineer you pick takes it to the courier and adds the photo of the courier receipt. The courier takes it to ${who || 'the engineer'}, who confirms in SPMS.`
+    : dc ? 'Required: by driver, the engineer collects it, by courier, driver & courier, or engineer & courier.' : 'Required: by driver, the engineer collects it, or by courier.';
+  return fld('Delivery method *', segBtns(d, 'deliv', dc ? DELIVERY_DC : DELIVERY), hint) + (d.deliv === 'courier' ? courierFields(d) : d.deliv === 'drvcour' && dc ? companyFields(d) : d.deliv === 'engcour' && dc ? carrierField(d) + companyFields(d) : '');
+}
+/* Engineer & courier (27 Dec 2026): Stock picks the Dubai engineer who takes the part to the courier */
+function carrierField(d) {
+  const list = courierEngs();
+  return list.length ? sel(d, 'ceng', 'Engineer who takes it to the courier *', [['', 'Choose an engineer']].concat(list.map(t => [t.id, t.name])))
+    : '<div class="alert warn"><span class="lead warn">' + ic('alert', 'sm') + '</span><div class="main"><b>No Dubai engineer in Staff accounts</b><span class="s">Choose another delivery method.</span></div></div>';
 }
 /* by courier: the company (Aramex, DHL, Emirates Post, FedEx or another one typed in) and a photo of the courier receipt (required) */
 const companyFields = d => fld('Courier company *', segBtns(d, 'cco', COURIER_COS.map(c => [c, c])), d.cco ? '' : 'Required.') + (d.cco === 'Other' ? inp(d, 'ccoName', 'Courier company name *', 'Type the company name') : '');
@@ -4975,6 +5054,11 @@ function actionForm(j, me, d) {
       return { form: box(`<p style="margin:0">Take <b class="mono">${esc(j.pn)} ${esc(items.map(itemTxt).join(', ') || dp.sn || '')}</b> from Stock${dp.from ? ' (' + esc(dp.from) + ')' : ''} to the courier <b>${esc(dp.company || '')}</b>. It goes to ${esc(to)}${dp.ref ? ' · <span class="mono">' + esc(dp.ref) + '</span>' : ''}.</p>${rcptField(d)}`),
         op: { label: 'Handed to the courier', check: () => { rcptOf(d); return null; }, run: () => driverCourier(j.id, d), ok: 'Saved. The part is on the way.' } };
     }
+    case 'ENG_COUR': {   /* Engineer & courier (27 Dec 2026): the Dubai engineer Stock picked hands it to the courier, then adds the receipt photo */
+      const dp = j.dispatch || {}, items = dp.items || [], to = j.type === 'rep' ? `${j.techName}’s van` : j.type === 'hubrep' ? HUB_NAME[j.to] || j.to : j.techName;
+      return { form: box(`<p style="margin:0">Take <b class="mono">${esc(j.pn)} ${esc(items.map(itemTxt).join(', ') || dp.sn || '')}</b> from Stock${dp.from ? ' (' + esc(dp.from) + ')' : ''} to the courier <b>${esc(dp.company || '')}</b>. It goes to ${esc(to)}${dp.ref ? ' · <span class="mono">' + esc(dp.ref) + '</span>' : ''}.</p>${rcptField(d)}`),
+        op: { label: 'Handed to the courier', check: () => { rcptOf(d); return null; }, run: () => engineerCourier(j.id, d), ok: 'Saved. The part is on the way.' } };
+    }
     case 'DISPATCHED': {
       const items = (j.dispatch && j.dispatch.items) || [];
       const at = (j.dispatch && j.dispatch.from) || '', dv = j.dispatch || {};
@@ -5291,6 +5375,7 @@ function photoView(src) {
   $('#app').appendChild(v); v.querySelector('.pv-x').focus(); queueBack();
 }
 function photoClose() { const v = $('#pv'); if (!v) return; v.remove(); const f = UI.pvFrom; UI.pvFrom = null; if (f && document.contains(f)) f.focus({ preventScroll: true }); queueBack(); }
+/* New request. 21 Dec 2026 (Mohamed): Requesting from hub is the first field, before the part number. */
 SH.new = d => {
   if (d._review) return newReview(d);
   if (!d.qty) d.qty = 1; if (!d.urgency) d.urgency = 'normal'; if (d.forVan == null) d.forVan = ''; if (!HUBS.includes(d.hub)) { d.hub = myHub(); d._hubGps = false; }
@@ -5309,7 +5394,8 @@ SH.new = d => {
   const partList = parts.length ? `<div class="list card" style="padding:0;margin-bottom:10px">${parts.map((pt, i) => `<div class="row"><span class="lead info">${ic('box', 'sm')}</span><div class="main"><div class="t1">${tag(pt.pn)} <span class="num">× ${pt.qty}</span></div><div class="t3">${esc(pt.desc || partName(pt.pn) || '')}</div></div><button class="btn sm sec" data-a="delPart" data-i="${i}" aria-label="Remove part">${ic('x', 'sm')}</button></div>`).join('')}</div>` : '';
   return {
     title: 'New request', sub: forHub ? 'For your hub · goes to the Team Leader' : forVan ? 'For your van · goes to the Team Leader' : 'Goes to the Team Leader',
-    body: `${parts.length ? `<div class="sec-h" style="padding:0"><h2>Parts in this request · ${parts.length}</h2></div>` : ''}${partList}
+    body: `${forHub ? '' : fld('Requesting from hub *', hubSeg(d, 'hub'), d._hubGps && !(d._picked && d._picked.hub) ? 'Nearest hub to your location. Change it if needed.' : 'Your hub. Change it if you request from another hub.')}
+      ${parts.length ? `<div class="sec-h" style="padding:0"><h2>Parts in this request · ${parts.length}</h2></div>` : ''}${partList}
       ${inp(d, 'pn', 'Part number' + star, 'Type it, or search below', { mono: true, live: 'pnsug', auto: 'pn' })}<div id="live-pnsug" aria-live="polite">${pnSuggest(d)}</div>${inp(d, 'desc', 'Part description', 'Type to search, e.g. card reader', { live: 'descsug' })}<div id="live-descsug" aria-live="polite">${descSuggest(d)}</div>
       ${fld('Quantity' + star, `<div class="stepper" role="group" aria-label="Quantity"><button type="button" data-a="step" data-k="qty" data-delta="-1" aria-label="Less"${d.qty <= 1 ? ' disabled' : ''}>−</button><output class="num">${d.qty}</output><button type="button" data-a="step" data-k="qty" data-delta="1" aria-label="More"${d.qty >= 99 ? ' disabled' : ''}>+</button></div>`)}
       <button class="btn sec" data-a="addPart">${ic('plus', 'sm')}Add another part${forVan ? '' : ' for the same machine'}</button>
@@ -5321,7 +5407,6 @@ SH.new = d => {
       <div class="two">${inp(d, 'model', 'Machine model', 'e.g. DN Series 200')}${inp(d, 'customer', 'Customer / bank', '')}</div>${inp(d, 'contract', 'AMC / lease contract', 'Optional', { mono: true })}
       ${gpsBox}
       ${inp(d, 'site', 'Site / delivery address', 'Branch, building, street', { hint: 'Needed without GPS' })}`}
-      ${forHub ? '' : fld('Requesting from hub *', hubSeg(d, 'hub'), d._hubGps && !(d._picked && d._picked.hub) ? 'Nearest hub to your location. Change it if needed.' : 'Your hub. Change it if you request from another hub.')}
       ${fld('Urgency', segBtns(d, 'urgency', [['normal', 'Normal'], ['urgent', 'Urgent (machine down)']]))}
       ${area(d, 'note', 'Note', 'Optional')}
       ${photoField(d, 'photos', 'Photos', false)}`,
@@ -6305,9 +6390,10 @@ SH.help = d => {
 /* ==========================================================================
    Reports for the Team Leader and the Operations Manager (on screen) and the Excel workbook
    ========================================================================== */
-const REPORTS = [['dash', 'Dashboard'], ['returns', 'Returns'], ['sla', 'SLA'], ['stock', 'Stock levels'], ['eng', 'Engineers'], ['moves', 'Movements'], ['sio', 'Stock in & out'], ['cons', 'Consumption'], ['cost', 'Repair cost'], ['foc', 'Free of cost'], ['wsperf', 'Workshop performance'], ['wsparts', 'Repaired parts'], ['wsio', 'Workshop in & out'], ['trace', 'Serial trace'], ['audit', 'Audit log']];
-/* the Stock team's reports (19 Dec 2026, Mohamed): not all the reports, only these four, each with its Excel */
-const STOCK_REPORTS = ['sio', 'cost', 'wsparts', 'wsio'];
+const REPORTS = [['dash', 'Dashboard'], ['returns', 'Returns'], ['sla', 'SLA'], ['stock', 'Stock levels'], ['eng', 'Engineers'], ['moves', 'Movements'], ['sio', 'Stock in & out'], ['chg', 'Chargeable cases'], ['vanhub', 'Van & hub stock'], ['cons', 'Consumption'], ['cost', 'Repair cost'], ['foc', 'Free of cost'], ['wsperf', 'Workshop performance'], ['wsparts', 'Repaired parts'], ['wsio', 'Workshop in & out'], ['trace', 'Serial trace'], ['audit', 'Audit log']];
+/* the Stock team's reports (19 Dec 2026, Mohamed): not all the reports, only these four, each with its Excel;
+   and Chargeable cases and Van & hub stock (20 Dec 2026) */
+const STOCK_REPORTS = ['sio', 'chg', 'vanhub', 'cost', 'wsparts', 'wsio'];
 const stockRep = (me, rep) => !!me && me.role === 'STOCK' && STOCK_REPORTS.includes(rep);
 const repsFor = me => me && me.role === 'STOCK' ? REPORTS.filter(x => STOCK_REPORTS.includes(x[0])) : REPORTS;
 function reportsView(me) {
@@ -6408,7 +6494,7 @@ function dashBuckets(r) {
 const bucketLabel = b => b.kind === 'day' ? shortDay(b.s) : b.kind === 'month' ? new Date(b.s).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : `${shortDay(b.s)} – ${shortDay(addDays(b.e, -1))}`;
 const bucketTick = b => b.kind === 'month' ? new Date(b.s).toLocaleDateString('en-GB', { month: 'short' }) : shortDay(b.s);
 const STEP_WORD = { day: 'by day', days: 'every 3 days', week: 'by week', month: 'by month' }, STEP_COL = { day: 'Day', days: 'Days', week: 'Week', month: 'Month' };
-const DASH_PHASES = [['Waiting for your approval', ['TL']], ['Approved · Stock to send', ['STOCK', 'REPL', 'REPL_GO', 'DRV_PICK', 'DRV_GO', 'DRV_COUR']], ['With the engineer', ['DISPATCHED', 'RECEIVED', 'USE_OK', 'REPL_CONF']], ['Return on its way back', ['RETURN', 'RETURNING', 'DRV_RET_PICK', 'DRV_RET_GO']], ['At Stock · to decide', ['ATHUB']], ['In the Workshop', ['WORKSHOP', 'REPAIRING', 'REPAIRED']]];
+const DASH_PHASES = [['Waiting for your approval', ['TL']], ['Approved · Stock to send', ['STOCK', 'REPL', 'REPL_GO', 'DRV_PICK', 'DRV_GO', 'DRV_COUR', 'ENG_COUR']], ['With the engineer', ['DISPATCHED', 'RECEIVED', 'USE_OK', 'REPL_CONF']], ['Return on its way back', ['RETURN', 'RETURNING', 'DRV_RET_PICK', 'DRV_RET_GO']], ['At Stock · to decide', ['ATHUB']], ['In the Workshop', ['WORKSHOP', 'REPAIRING', 'REPAIRED']]];
 function dashModel(jobs, led, r) {
   const units = e => Math.abs(+e.qty || 0) || 1, B = dashBuckets(r), start = r.start, end = r.end, pStart = start - (end - start);
   const cnt = (k, s, t) => sum(led.filter(e => e.at >= s && e.at < t), e => evIn(e, k) * units(e));
@@ -6579,8 +6665,10 @@ function repDash() {
   const key = `${r.mode}:${r.start}:${r.end}:${S.hub}:${S.eng}`, anim = UI._dashKey !== key; UI._dashKey = key;   /* the entrance animation plays when the period or the hub / engineer changes, not on every update */
   const none = t => `<p class="note" style="padding:0">${t}</p>`;
   return `<div class="dash${anim ? ' anim' : ''}">
+    <div class="card dcard xl-card"><span class="lead info">${ic('sheet')}</span><div class="main"><b>Excel workbook</b><span class="hint">The first sheet, “Dashboard”, has the numbers with graphs for ${esc(rangeText(r))}${S.all ? '' : ' · ' + esc(S.name)}. The other sheets have every record.</span></div><button class="btn sm" data-a="excel">${ic('download', 'sm')}Download</button></div>
     ${dashHero(M, r, S)}
     ${S.all ? glanceCard(JOBS, r) : ''}
+    ${whereCard()}
     ${returnsCard(R, 5)}
     ${slaDashCard()}
     <div class="card dcard">${cardH('Parts moving', STEP_WORD[M.kind])}
@@ -6599,7 +6687,6 @@ function repDash() {
     ${moneyCard(jobs, r, S)}
     ${focCard(jobs, r)}
     ${M.partial ? '<p class="note">Some sections count the requests loaded on this phone, which may not reach back to the start of this period. The Excel file counts every record.</p>' : ''}
-    <div class="card dcard xl-card"><span class="lead info">${ic('sheet')}</span><div class="main"><b>Excel workbook</b><span class="hint">The first sheet, “Dashboard”, has the numbers with graphs for ${esc(rangeText(r))}${S.all ? '' : ' · ' + esc(S.name)}. The other sheets have every record.</span></div><button class="btn sm" data-a="excel">${ic('download', 'sm')}Download</button></div>
   </div>`;
 }
 
@@ -6616,7 +6703,8 @@ function repReturns() {
   const r = wspRange('retMode'), R = returnsData(JOBS, 0, r), now = R.now; needJobsFrom(r.start);
   const list = R.out.slice().sort((a, b) => (RET_GOING.includes(a.status) - RET_GOING.includes(b.status)) || (retDue(a) - retDue(b)));
   const row = j => { const late = isLate(j), due = retDue(j); return `<div class="row${late ? ' is-late-row' : ''}"><span class="lead ${late ? 'bad' : RET_GOING.includes(j.status) ? 'info' : due - now < DAY ? 'warn' : 'ok'}">${ic(RET_GOING.includes(j.status) ? 'truck' : late ? 'alert' : 'ret', 'sm')}</span><button class="main rowbtn" data-a="sheet" data-s="job" data-id="${esc(j.id)}"><span class="t1">${tag(j.ret.pn)} ${j.ret.sn ? `<span class="mono">SN ${esc(j.ret.sn)}</span>` : '× ' + (j.ret.qty || 1)} ${lateChip(j)}</span><span class="t2">${esc(j.techName)} · ${esc(HUB_NAME[jobHub(j)] || jobHub(j))} · ${j.ret.type === 'defective' ? 'defective' : 'unused'}</span><span class="t3">${j.status === 'RETURNING' ? `On the way · sent ${rel(j.ret.shippedAt)}` : esc(dueText(due))}${(j.reminders || []).length ? ` · reminded ${j.reminders.length}×, last ${rel(j.reminders[j.reminders.length - 1].at)}` : ''}</span></button>${j.status === 'RETURN' && (ME() || {}).role === 'TL' ? `<button class="btn sm sec" data-a="remind" data-id="${esc(j.id)}">${ic('bell', 'sm')}Remind</button>` : ''}</div>`; };
-  return `<div class="dash">
+  return `${xlBtn('returns', 'returns')}
+    <div class="dash">
     ${returnsCard(R, 0)}
     <div class="card">${cardH('Engineers with a return waiting', R.engineers.length ? `${R.engineers.filter(e => e.late).length} late` : '')}
       ${tbl(['Engineer', 'Hub', 'Waiting', 'Overdue', 'Most late'], R.engineers.map(e => `<tr class="${e.late ? 'flag' : ''}"><td>${e.late ? '<b>' + esc(e.name) + '</b>' : esc(e.name)}</td><td>${esc(e.hub)}</td><td class="r">${e.n}</td><td class="r">${e.late ? `<b>${e.late}</b>` : '–'}</td><td>${e.late ? esc(durDH(e.worst)) : 'on time'}</td></tr>`), 'No returns waiting.')}</div>
@@ -6626,7 +6714,6 @@ function repReturns() {
     <div class="stats4"><div class="kpi stat"><span class="k">Average time to return</span><span class="v">${R.avg == null ? '–' : esc(durDH(R.avg))}</span><span class="delta">from the install to sending it</span></div><div class="kpi stat"><span class="k">Sent back on time</span><span class="v">${R.onTime == null ? '–' : Math.round(R.onTime * 100) + '%'}</span><span class="delta">of returns already sent</span></div></div>
     <section class="blk"><div class="sec-h"><h2>Returns not yet at Stock</h2><span class="t3 muted">Most urgent first</span></div>${list.length ? `<div class="list">${list.map(row).join('')}</div>` : emptyBox('No returns outstanding', 'Every removed or unused part is back at Stock.')}</section>
     <p class="note">The deadline counts from when the engineer recorded the install: ${daysWord(returnDays('DMH'))} at the Dubai Main Hub, ${daysWord(RETURN_DAYS_OTHER)} at every other hub. A reminder appears on the engineer’s screen with the return.</p>
-    ${xlBtn('returns', 'returns')}
   </div>`;
 }
 
@@ -6638,10 +6725,10 @@ function repStock() {
   const rows = lowFirst.map(({ pn, p, lv }) => `<tr data-a="sheet" data-s="part" data-id="${esc(pn)}" tabindex="0" class="${lv.includes('low') ? 'flag' : ''}"><td class="mono">${esc(pn)}</td><td>${esc(p.name)}</td>${HUBS.map((h, i) => `<td class="r hubq">${qtyAt(h, pn)}${+p.min[h] || +p.max[h] ? `<span class="t3 muted"> (${+p.min[h] || 0}–${+p.max[h] || 'no max'})</span>` : ''}${lv[i] ? ` <span class="lvl ${lv[i]}">${lv[i] === 'low' ? 'Low' : lv[i] === 'over' ? 'Over' : 'OK'}</span>` : ''}</td>`).join('')}<td class="r">${sum(LINES.filter(l => isVan(l.loc) && l.pn === pn), qtyOf)}</td><td class="r">${money(sum(LINES.filter(l => l.pn === pn), qtyOf) * (+p.price || 0))}</td></tr>`);
   const vanRows = []; for (const t of techList()) for (const x of vanLow(t.id)) vanRows.push(`<tr><td>${esc(t.name)}</td><td class="mono">${esc(x.pn)}</td><td class="r">${x.qty}</td><td class="r">${x.min}</td><td class="r">${x.max}</td></tr>`);
   const value = sum(LINES, l => qtyOf(l) * (+part(l.pn).price || 0)), low = lowStock().filter(x => x.kind === 'low').length;
-  return `<div class="kpis">${kpi('Part numbers', pns.length)}${kpi('Below minimum', low, low ? 'bad' : '')}${kpi('Units at hubs', sum(LINES.filter(l => HUBS.includes(l.loc)), qtyOf))}${kpi('Stock value', Math.round(value).toLocaleString('en-GB') + '<small>AED</small>')}</div>
+  return `${xlBtn('stock', 'stock levels')}
+    <div class="kpis">${kpi('Part numbers', pns.length)}${kpi('Below minimum', low, low ? 'bad' : '')}${kpi('Units at hubs', sum(LINES.filter(l => HUBS.includes(l.loc)), qtyOf))}${kpi('Stock value', Math.round(value).toLocaleString('en-GB') + '<small>AED</small>')}</div>
     <section class="blk"><div class="sec-h"><h2>Hub levels: in stock (min–max)</h2></div>${tbl(['Part', 'Name'].concat(HUBS).concat(['Vans', 'Value']), rows, 'No parts yet.')}</section>
-    <section class="blk"><div class="sec-h"><h2>Vans below their minimum</h2></div>${tbl(['Engineer', 'Part', 'In van', 'Min', 'Max'], vanRows, 'Every van is at or above its minimum.')}</section>
-    ${xlBtn('stock', 'stock levels')}`;
+    <section class="blk"><div class="sec-h"><h2>Vans below their minimum</h2></div>${tbl(['Engineer', 'Part', 'In van', 'Min', 'Max'], vanRows, 'Every van is at or above its minimum.')}</section>`;
 }
 
 /* engineers */
@@ -6657,10 +6744,10 @@ function repEng() {
     const ret = js.filter(j => j.ret && j.ret.shippedAt && j.use && j.use.at && inPer(r, j.ret.shippedAt)), avg = ret.length ? sum(ret, j => j.ret.shippedAt - j.use.at) / ret.length : null;
     return { t, reqs: reqs.length, open: js.filter(j => isOpenStatus(j.status) && j.type !== 'rep').length, rej: reqs.filter(j => j.status === 'REJECTED').length, used: sum(js.filter(j => j.use && inPer(r, j.use.at)), usedUnits), van: sum(LINES.filter(l => l.loc === vanLoc(t.id)), qtyOf), late: js.filter(isLate).length, avg };
   });
-  return `${perPick('engrMode', r)}<div class="card">${cardH('Engineers · ' + perText(r), allLoaded() ? '' : 'newest requests')}<span class="hint">Requests, Rejected, Parts used and Avg. time to return count this period. Open, In van and Overdue returns are as they are now.</span></div>
+  return `${xlBtn('eng', 'engineers')}
+    ${perPick('engrMode', r)}<div class="card">${cardH('Engineers · ' + perText(r), allLoaded() ? '' : 'newest requests')}<span class="hint">Requests, Rejected, Parts used and Avg. time to return count this period. Open, In van and Overdue returns are as they are now.</span></div>
     <section class="blk"><div class="sec-h"><h2>Per engineer</h2></div>${tbl(['Engineer', 'Requests', 'Open', 'Rejected', 'Parts used', 'In van', 'Overdue returns', 'Avg. time to return'], rows.map(r => `<tr class="${r.late ? 'flag' : ''}"><td>${esc(r.t.name)}</td><td class="r">${r.reqs}</td><td class="r">${r.open}</td><td class="r">${r.rej}</td><td class="r">${r.used}</td><td class="r">${r.van}</td><td class="r">${r.late}</td><td class="r">${r.avg == null ? '–' : hrs(r.avg)}</td></tr>`))}</section>
-    ${bars('Parts used by engineer', rows.filter(r => r.used).map(r => [r.t.name, r.used]).sort((a, b) => b[1] - a[1]))}
-    ${xlBtn('eng', 'engineers')}`;
+    ${bars('Parts used by engineer', rows.filter(r => r.used).map(r => [r.t.name, r.used]).sort((a, b) => b[1] - a[1]))}`;
 }
 
 /* consumption: what was installed, every dimension side by side */
@@ -6673,11 +6760,11 @@ function repCons() {
   const r = wspRange('consMode'); needJobsFrom(r.start);   /* 14 Dec 2026: for any period, by the day the part was installed */
   const it = consItems(r), units = sum(it, x => x.n), value = sum(it, x => x.value);
   const dim = (title, key) => bars(title, groupSum(it, key, x => x.n).slice(0, 10).map(([k, v]) => [k, v, money(sum(it.filter(x => (key(x) || '(not recorded)') === k), y => y.value))]), v => v + (v === 1 ? ' unit' : ' units'));
-  return `${perPick('consMode', r)}<div class="card">${cardH('Consumption · ' + perText(r), allLoaded() ? '' : 'newest requests')}<span class="hint">Parts installed in this period.</span></div>
+  return `${xlBtn('cons', 'consumption')}
+    ${perPick('consMode', r)}<div class="card">${cardH('Consumption · ' + perText(r), allLoaded() ? '' : 'newest requests')}<span class="hint">Parts installed in this period.</span></div>
     <div class="kpis k3">${kpi('Units installed', units)}${kpi('Value', Math.round(value).toLocaleString('en-GB') + '<small>AED</small>')}${kpi('Service calls', new Set(it.map(x => x.j.scn)).size)}</div>
     <div class="bars cols">${dim('By customer', x => x.j.customer)}${dim('By part', x => x.j.pn + (partName(x.j.pn) !== x.j.pn ? ' · ' + partName(x.j.pn) : ''))}${dim('By machine model', x => x.j.model)}${dim('By engineer', x => x.j.techName)}</div>
-    <p class="note">Counts every part an engineer recorded as installed, from requests and from van stock. Value uses the current unit price.</p>
-    ${xlBtn('cons', 'consumption')}`;
+    <p class="note">Counts every part an engineer recorded as installed, from requests and from van stock. Value uses the current unit price.</p>`;
 }
 
 /* repair cost */
@@ -6685,11 +6772,11 @@ function repCost() {
   const r = wspRange('costMode'); needJobsFrom(r.start);   /* 14 Dec 2026: for any period, by the day the repair was finished */
   const rs = JOBS.filter(j => j.ws && j.ws.doneAt && j.ws.total != null && inPer(r, j.ws.doneAt)), total = sum(rs, j => j.ws.total);
   const dim = (title, key) => bars(title, groupSum(rs, key, j => j.ws.total).slice(0, 10).map(([k, v]) => [k, r3(v), (n => n + (n === 1 ? ' repair' : ' repairs'))(rs.filter(j => (key(j) || '(not recorded)') === k).length)]), money);
-  return `${perPick('costMode', r)}<div class="card">${cardH('Repair cost · ' + perText(r), allLoaded() ? '' : 'newest requests')}<span class="hint">Repairs the Workshop finished in this period.</span></div>
+  return `${xlBtn('cost', 'repair cost')}
+    ${perPick('costMode', r)}<div class="card">${cardH('Repair cost · ' + perText(r), allLoaded() ? '' : 'newest requests')}<span class="hint">Repairs the Workshop finished in this period.</span></div>
     <div class="kpis">${kpi('Repairs done', rs.length)}${kpi('Total cost', money(total).replace('AED ', '') + '<small>AED</small>')}${kpi('Labour', money(sum(rs, j => j.ws.labour || 0)).replace('AED ', '') + '<small>AED</small>')}${kpi('Parts used', money(sum(rs, j => j.ws.matCost || 0)).replace('AED ', '') + '<small>AED</small>')}</div>
     <div class="bars cols">${dim('By customer', j => j.customer)}${dim('By part', j => (j.ret && j.ret.pn) || j.pn)}${dim('By machine model', j => j.model)}${dim('By outcome', j => j.ws.outcome)}</div>
-    <section class="blk"><div class="sec-h"><h2>Repairs</h2></div>${tbl(['Request', 'Part', 'Serial', 'Customer', 'Hours', 'Labour', 'Parts', 'Total', 'Outcome'], rs.slice(0, 200).map(j => `<tr data-a="sheet" data-s="job" data-id="${esc(j.id)}" tabindex="0"><td class="mono">${esc(j.id)}</td><td class="mono">${esc(j.ret ? j.ret.pn : j.pn)}</td><td class="mono">${esc(j.ret ? j.ret.sn : '')}</td><td>${esc(j.customer || '')}</td><td class="r">${j.ws.hours}</td><td class="r">${money(j.ws.labour)}</td><td class="r">${money(j.ws.matCost)}</td><td class="r"><b>${money(j.ws.total)}</b></td><td>${esc(j.ws.outcome)}</td></tr>`))}</section>
-    ${xlBtn('cost', 'repair cost')}`;
+    <section class="blk"><div class="sec-h"><h2>Repairs</h2></div>${tbl(['Request', 'Part', 'Serial', 'Customer', 'Hours', 'Labour', 'Parts', 'Total', 'Outcome'], rs.slice(0, 200).map(j => `<tr data-a="sheet" data-s="job" data-id="${esc(j.id)}" tabindex="0"><td class="mono">${esc(j.id)}</td><td class="mono">${esc(j.ret ? j.ret.pn : j.pn)}</td><td class="mono">${esc(j.ret ? j.ret.sn : '')}</td><td>${esc(j.customer || '')}</td><td class="r">${j.ws.hours}</td><td class="r">${money(j.ws.labour)}</td><td class="r">${money(j.ws.matCost)}</td><td class="r"><b>${money(j.ws.total)}</b></td><td>${esc(j.ws.outcome)}</td></tr>`))}</section>`;
 }
 
 /* inventory log: movements, audit, trace */
@@ -6703,10 +6790,10 @@ const ledgerWait = () => UI.ledgerErr ? `<div class="err">${esc(UI.ledgerErr)}</
 function repMoves() {
   const r = wspRange('movMode'), rows = perLog(r);   /* 14 Dec 2026: for any period (before: the last 30 days) */
   if (!rows) return perPick('movMode', r) + ledgerWait();
-  return `${perPick('movMode', r)}<div class="kpis k3">${kpi('Movements · ' + perLast(r), rows.length)}${kpi('Units out to engineers', sum(rows.filter(e => /Dispatched to technician|Sent to van stock/.test(e.t)), e => e.qty) - sum(rows.filter(e => /Dispatched to technician|Sent to van stock/.test(e.undo || '')), e => e.qty))}${kpi('Units received', sum(rows.filter(e => e.t === 'Received'), e => e.qty))}</div>
+  return `${xlBtn('moves', 'movements')}
+    ${perPick('movMode', r)}<div class="kpis k3">${kpi('Movements · ' + perLast(r), rows.length)}${kpi('Units out to engineers', sum(rows.filter(e => /Dispatched to technician|Sent to van stock/.test(e.t)), e => e.qty) - sum(rows.filter(e => /Dispatched to technician|Sent to van stock/.test(e.undo || '')), e => e.qty))}${kpi('Units received', sum(rows.filter(e => e.t === 'Received'), e => e.qty))}</div>
     ${bars('Movements by type · ' + perLast(r), groupSum(rows, e => e.t, () => 1))}
-    <section class="blk"><div class="sec-h"><h2>Latest movements</h2></div>${tbl(['When', 'Event', 'Part', 'Serial / qty', 'From', 'To', 'By'], rows.slice(0, 40).map(e => `<tr><td>${esc(isoDT(e.at))}</td><td>${esc(eng(e.t))}</td><td class="mono">${esc(e.pn)}</td><td class="mono">${esc(e.sn || '× ' + e.qty)}</td><td>${esc(locName(e.from))}</td><td>${esc(locName(e.to))}</td><td>${esc(e.by)}</td></tr>`))}</section>
-    ${xlBtn('moves', 'movements')}`;
+    <section class="blk"><div class="sec-h"><h2>Latest movements</h2></div>${tbl(['When', 'Event', 'Part', 'Serial / qty', 'From', 'To', 'By'], rows.slice(0, 40).map(e => `<tr><td>${esc(isoDT(e.at))}</td><td>${esc(eng(e.t))}</td><td class="mono">${esc(e.pn)}</td><td class="mono">${esc(e.sn || '× ' + e.qty)}</td><td>${esc(locName(e.from))}</td><td>${esc(locName(e.to))}</td><td>${esc(e.by)}</td></tr>`))}</section>`;
 }
 /* ---------- Reports → Stock in & out (Mohamed, 30 Nov 2026): what came into the hubs' stock and what went out, by part
    and line by line, from the inventory log. "In" = a move onto a hub shelf from outside it (received from a supplier, a
@@ -6746,8 +6833,9 @@ const sioWhere = () => sioHub() ? HUB_NAME[sioHub()] : 'all hubs';
 /* Spare parts out and in (Mohamed, 5 Dec 2026): in Stock in & out, one row for each part sent out for a machine (a request
    for a machine, or a part used from the van): Date Out = when it left Stock, the hub shelf or the van (dispatch.at);
    Date In = when Stock received the part that came back (ret.hubAt). Same period, Where (the request's hub) and search
-   as the rest of the report. Van stock and hub stock requests, refills and Workshop parts are only in Moves. */
-const SPIO_HEAD = ['Part Number', 'Description', 'Serial No', 'Date Out', 'Date In', 'Return Serial No', 'Customer', 'Location', 'Machine ID', 'Engineer', 'Call Log#', 'Engineer Comments/Error Description'];
+   as the rest of the report. Van stock and hub stock requests, refills and Workshop parts are only in Moves.
+   20 Dec 2026 (Mohamed): a last column, Chargeable (Yes / No), says whether it is a chargeable case. */
+const SPIO_HEAD = ['Part Number', 'Description', 'Serial No', 'Date Out', 'Date In', 'Return Serial No', 'Customer', 'Location', 'Machine ID', 'Engineer', 'Call Log#', 'Engineer Comments/Error Description', 'Chargeable'];
 const spioOut = j => (j.dispatch && +j.dispatch.at) || 0;
 const spioIn = j => (j.ret && +j.ret.hubAt) || 0;
 const spioIs = j => (j.type === 'req' && !j.forVan && !j.forHub) || j.type === 'van';
@@ -6755,7 +6843,7 @@ function spioCells(j) {
   const d = j.dispatch || {}, its = d.items || [], r = j.ret || {}, pn = (its[0] || {}).pn || j.pn;
   const sns = its.map(t => t.sn).filter(Boolean), noSn = its.some(t => t.noSn);   /* No SN (17 Dec 2026) */
   return [pn, j.desc || partName(pn) || '', sns.length ? sns.join(', ') + (noSn ? ', No SN' : '') : noSn ? noSnTxt(jobQty(j)) : '× ' + jobQty(j), fmtD(spioOut(j)), r.noReturn ? 'No return' : fmtD(spioIn(j)),
-    j.ret ? (r.sn || (r.noReturn ? '' : r.noSn ? noSnTxt(r.qty || 1) : '× ' + (r.qty || 1))) : '', j.customer || '', j.site || '', j.machine || '', j.techName || '', j.scn || '', r.issue || j.note || ''];
+    j.ret ? (r.sn || (r.noReturn ? '' : r.noSn ? noSnTxt(r.qty || 1) : '× ' + (r.qty || 1))) : '', j.customer || '', j.site || '', j.machine || '', j.techName || '', j.scn || '', r.issue || j.note || '', j.chargeable ? 'Yes' : 'No'];
 }
 function spioRows(jobs) {
   const r = wspRange('sioMode'), hub = sioHub(), q = String(UI.sioq || '').trim().toLowerCase(), inR = t => t >= r.start && t < r.end;
@@ -6764,7 +6852,7 @@ function spioRows(jobs) {
 }
 function spioTable() {
   const rows = spioRows(JOBS);
-  /* 10 Dec 2026: the section's class spio makes all 12 columns fit the screen (head.html); data-l is the column name,
+  /* 10 Dec 2026: the section's class spio makes all the columns (13 from 20 Dec 2026) fit the screen (head.html); data-l is the column name,
      shown above each value on a phone, where each part is a block instead of a table row */
   return `<section class="blk spio fitc"><div class="sec-h"><h2>Spare parts out and in</h2><span class="t3 muted">${rows.length}</span></div>${tbl(SPIO_HEAD, rows.slice(0, 300).map(j => `<tr data-a="sheet" data-s="job" data-id="${esc(j.id)}" tabindex="0">${spioCells(j).map((c, i) => `<td class="${[0, 2, 5, 8, 10].includes(i) ? 'mono' : i === 11 || i === 1 ? 'wrap' : ''}" data-l="${esc(SPIO_HEAD[i])}">${esc(c)}</td>`).join('')}</tr>`), 'No parts went out for a machine in this period.')}
     ${rows.length > 300 ? `<p class="note">Showing the newest 300 of ${rows.length}. The Excel file has them all.</p>` : ''}${allLoaded() ? '' : '<p class="note">The screen uses the requests loaded on this device. The Excel file has them all.</p>'}</section>`;
@@ -6780,12 +6868,12 @@ function sioList() {
 }
 function repStockIo() {
   const r = wspRange('sioMode'), hub = sioHub(); needJobsFrom(r.start);
-  return `${perPick('sioMode', r)}
+  return `<button class="btn" data-a="sioExcel">${ic('download', 'sm')}Download Excel · stock in &amp; out</button>
+    ${perPick('sioMode', r)}
     <div class="two"><div class="fld"><label class="lbl" for="sio-hub">Where</label><select class="inp" id="sio-hub" data-sio="sioHub"><option value="">All hubs</option>${HUBS.map(h => `<option value="${esc(h)}" ${hub === h ? 'selected' : ''}>${esc(HUB_NAME[h] || h)}</option>`).join('')}</select></div>
     <div class="fld"><label class="lbl" for="sio-q">Search</label><input class="inp" id="sio-q" data-q="sioq" value="${esc(UI.sioq || '')}" placeholder="Part, serial, customer, machine, call, person" autocomplete="off"></div></div>
     <div class="card">${cardH('Stock in & out · ' + sioWhere() + ' · ' + (r.mode === 'all' ? 'all time' : rangeText(r)), '')}<span class="hint">Spare parts out and in: one row for each part sent out for a machine (a request, or a part used from the van). Date Out: when it left Stock, the hub or the van. Date In: when Stock received the part that came back. Below, the units in and out of the hub shelves. In: parts put on a hub shelf (received, returned to stock, repaired and back in stock, a refill received). Out: parts taken off a hub shelf (to an engineer, a van, another hub, the Workshop or a repair, or removed). With All hubs, moves between two hubs are not counted.</span></div>
-    <div id="live-sio" class="blk" style="gap:18px">${sioList()}</div>
-    <button class="btn" data-a="sioExcel">${ic('download', 'sm')}Download Excel · stock in &amp; out</button>`;
+    <div id="live-sio" class="blk" style="gap:18px">${sioList()}</div>`;
 }
 let sioBusy = false;
 async function sioExcel() {
@@ -6799,6 +6887,128 @@ async function sioExcel() {
       ['Moves', ['When', 'In / out', 'Units', 'Event', 'Part number', 'Part name', 'Serial number', 'From', 'To', 'By', 'Reference', 'Note'], rows.map(({ e, d }) => [fmtDT(e.at), d > 0 ? 'In' : 'Out', Math.abs(d), eng(e.t), e.pn, partName(e.pn) || '', e.sn || '', locName(e.from), locName(e.to), e.by || '', e.ref || '', eng(e.note || '')])]]);
   } catch (e) { if (!(e && e.code === 'declined')) toast(e.message || 'Download failed', 'bad'); }
   finally { sioBusy = false; }
+}
+/* ---------- Reports → Chargeable cases (20 Dec 2026, Mohamed): every chargeable case with a part, newest first, from the
+   request to closed, whatever its step now. The same columns as Spare parts out and in, then Status (where the case is
+   now). In the period: asked for, sent out or back in the period. Where: the request's hub. Who: the same people as Stock
+   in & out (Team Leader, Operations Manager, Workshop Team Leader, Stock). Chargeable cases with no part are only in the
+   Cash charge tab.
+   20 Dec 2026, 16:23 (Mohamed): one row per unit, not one per request: a request for 3 parts gives 3 rows, each with its own
+   serial number (and, once it came back, its own return). A return the engineer sent separately (split: true) is its own
+   request with its own rows, so its units are taken off the rows of the request it was split from. ---------- */
+const CHG_HEAD = SPIO_HEAD.slice(0, 12).concat(['Status']);
+const chgIs = j => !!j.chargeable && spioIs(j);
+const chgAt = j => +j.createdAt || 0;
+const chgHub = () => HUBS.includes(UI.chgHub) ? UI.chgHub : '';
+/* the units of a request: one per serial number, one per piece of a part with no serial number; before it is sent out,
+   its quantity in empty units. The request's return goes on the unit it belongs to (the serial number installed, or the
+   one sent back unused), or on the first units for a part with no serial number. */
+function chgUnits(j, byId) {
+  const its = ((j.dispatch && j.dispatch.items) || []).map(t => ({ t, q: t.sn ? 1 : (+t.qty || 1) }));
+  for (const k of (j.splits || [])) {
+    const c = byId.get(k); if (!c || !c.dispatch) continue;
+    for (const t of (c.dispatch.items || [])) {
+      if (t.sn) { const x = its.find(x => x.q > 0 && x.t.sn && normSN(x.t.sn) === normSN(t.sn)); if (x) x.q = 0; continue; }
+      let n = +t.qty || 1;
+      for (const x of its) if (n > 0 && x.q > 0 && !x.t.sn && normPN(x.t.pn || j.pn) === normPN(t.pn || j.pn)) { const d = Math.min(x.q, n); x.q -= d; n -= d; }
+    }
+  }
+  const us = [];
+  for (const x of its) for (let i = 0; i < x.q; i++) us.push({ pn: x.t.pn || j.pn, sn: x.t.sn ? normSN(x.t.sn) : '', noSn: !x.t.sn && !!x.t.noSn });
+  if (!its.length) for (let i = 0; i < (jobQty(j) || 1); i++) us.push({ pn: j.pn, sn: '' });
+  const r = j.ret;
+  if (r && us.length) {
+    let n = Math.max(1, +r.qty || 1);
+    const key = normSN(r.installedSn || (r.type !== 'defective' || r.arrived ? r.sn : ''));
+    const hit = key ? us.find(u => u.sn === key) : null; if (hit) { hit.ret = true; n--; }
+    for (const u of us) if (n > 0 && !u.ret) { u.ret = true; n--; }
+  }
+  return us;
+}
+function chgUnitCells(j, u) {
+  const r = j.ret || {}, R = u.ret ? r : null, desc = normPN(u.pn) === normPN(j.pn) ? (j.desc || partName(u.pn) || '') : partName(u.pn) || '';
+  return [u.pn, desc, u.sn || (u.noSn ? 'No SN' : '× 1'), fmtD(spioOut(j)), R ? (R.noReturn ? 'No return' : fmtD(spioIn(j))) : '',
+    R ? (R.sn || (R.noReturn ? '' : R.noSn ? 'No SN' : '× 1')) : '', j.customer || '', j.site || '', j.machine || '', j.techName || '', j.scn || '', r.issue || j.note || '', stLabel(j)];
+}
+function chgRows(jobs) {
+  const r = wspRange('chgMode'), hub = chgHub(), q = String(UI.chgq || '').trim().toLowerCase(), inR = t => !!t && t >= r.start && t < r.end;
+  const byId = new Map(jobs.map(j => [j.id, j])), out = [];
+  for (const j of jobs.filter(j => chgIs(j) && (!hub || j.hub === hub) && (r.mode === 'all' || inR(chgAt(j)) || inR(spioOut(j)) || inR(spioIn(j)))).sort((a, b) => chgAt(b) - chgAt(a)))
+    for (const u of chgUnits(j, byId)) { const cells = chgUnitCells(j, u); if (!q || [j.id].concat(cells).join(' ').toLowerCase().includes(q)) out.push({ j, cells }); }
+  return out;
+}
+function chgTable() {
+  const rows = chgRows(JOBS);
+  return `<section class="blk spio chg fitc"><div class="sec-h"><h2>Chargeable cases</h2><span class="t3 muted">${rows.length}</span></div>${tbl(CHG_HEAD, rows.slice(0, 300).map(({ j, cells }) => `<tr data-a="sheet" data-s="job" data-id="${esc(j.id)}" tabindex="0">${cells.map((c, i) => `<td class="${[0, 2, 5, 8, 10].includes(i) ? 'mono' : [1, 11, 12].includes(i) ? 'wrap' : ''}" data-l="${esc(CHG_HEAD[i])}">${esc(c)}</td>`).join('')}</tr>`), 'No chargeable case with a part in this period.')}
+    ${rows.length > 300 ? `<p class="note">Showing the newest 300 of ${rows.length}. The Excel file has them all.</p>` : ''}${allLoaded() ? '' : '<p class="note">The screen uses the requests loaded on this device. The Excel file has them all.</p>'}</section>`;
+}
+function repChg() {
+  const r = wspRange('chgMode'), hub = chgHub(); needJobsFrom(r.start);
+  return `<button class="btn" data-a="chgExcel">${ic('download', 'sm')}Download Excel · chargeable cases</button>
+    ${perPick('chgMode', r)}
+    <div class="two"><div class="fld"><label class="lbl" for="chg-hub">Where</label><select class="inp" id="chg-hub" data-sio="chgHub"><option value="">All hubs</option>${HUBS.map(h => `<option value="${esc(h)}" ${hub === h ? 'selected' : ''}>${esc(HUB_NAME[h] || h)}</option>`).join('')}</select></div>
+    <div class="fld"><label class="lbl" for="chg-q">Search</label><input class="inp" id="chg-q" data-q="chgq" value="${esc(UI.chgq || '')}" placeholder="Part, serial, customer, machine, call, person" autocomplete="off"></div></div>
+    <div class="card">${cardH('Chargeable cases · ' + (hub ? HUB_NAME[hub] : 'all hubs') + ' · ' + (r.mode === 'all' ? 'all time' : rangeText(r)), '')}<span class="hint">Every chargeable case with a part, newest first, whatever its step now: asked for, sent out or back in the period. One row for each part (a request for 3 parts has 3 rows). The same columns as Spare parts out and in, then Status: where the case is now. Chargeable cases with no part are in the Cash charge tab.</span></div>
+    <div id="live-chg" class="blk" style="gap:18px">${chgTable()}</div>`;
+}
+let chgBusy = false;
+async function chgExcel() {
+  const me = ME(); if (!me || (!['TL', 'MGR'].includes(me.role) && !isWsLead(me) && !stockRep(me, 'chg'))) return toast('Only the Team Leader, the Operations Manager, the Workshop Team Leader or Stock can download this.', 'bad');
+  if (chgBusy) return; chgBusy = true;
+  try { const rows = chgRows(await allJobs()), hub = chgHub(); await saveSheets(`SPMS-chargeable-cases-${hub || 'all-hubs'}-${ymd(Date.now())}.xlsx`, [['Chargeable cases', CHG_HEAD, rows.map(x => x.cells), { boxed: true }]]); }
+  catch (e) { if (!(e && e.code === 'declined')) toast(e.message || 'Download failed', 'bad'); }
+  finally { chgBusy = false; }
+}
+/* ---------- Reports → Van & hub stock (20 Dec 2026, Mohamed): the parts the engineers have now: each Dubai engineer's
+   van, and the shelf of each hub outside Dubai (engineers there have no van; the shelf is shared by the engineers of
+   that hub, so it is shown once per hub, with their names). Where: all, the vans, or one hub. Who: the same people as
+   Stock in & out. The stock as it is now: no period.
+   21 Dec 2026 (Mohamed): with the serial numbers: one row for each serial number (quantity 1); the units of a part that
+   have no serial number stay one row with their quantity. ---------- */
+const VH_HEAD = ['Part Number', 'Description', 'Serial No', 'Qty'];   /* on screen; the Excel sheet says Quantity */
+function vhParts(loc) {
+  const rows = [], bulk = new Map();
+  for (const l of LINES) {
+    if (l.loc !== loc) continue;
+    const k = normPN(l.pn), name = partName(l.pn, l.name);
+    if (l.sn) { rows.push({ pn: k, name, sn: String(l.sn), qty: 1 }); continue; }
+    const x = bulk.get(k) || { pn: k, name, sn: '', qty: 0 }; x.qty += qtyOf(l); bulk.set(k, x);
+  }
+  for (const x of bulk.values()) if (x.qty > 0) rows.push(x);
+  /* by part number; for one part its serial numbers in order, then its units with no serial number */
+  return rows.sort((a, b) => cmpVal(a.pn, b.pn) || (!a.sn) - (!b.sn) || cmpVal(a.sn, b.sn));
+}
+const vhHubs = () => OUT_HUBS.filter(h => HUBS.includes(h));
+const vhWhere = () => UI.vhWhere === 'vans' || vhHubs().includes(UI.vhWhere) ? UI.vhWhere : '';
+function vhPlaces() {
+  const w = vhWhere(), out = [];
+  if (!w || w === 'vans') for (const t of vanTechs().sort((a, b) => cmpVal(a.name, b.name))) out.push({ kind: 'van', title: t.name, engs: [t.name], parts: vhParts(vanLoc(t.id)) });
+  for (const h of vhHubs()) {
+    if (w && w !== h) continue;
+    const engs = techList().filter(t => !hasVan(t.id) && engHub(t.id) === h).map(t => t.name).sort(cmpVal), parts = vhParts(h);
+    if (engs.length || parts.length) out.push({ kind: 'hub', title: HUB_NAME[h] || h, engs, parts });
+  }
+  return out;
+}
+const vhUnits = n => n + (n === 1 ? ' unit' : ' units');
+function vhTable() {
+  return vhPlaces().map(p => `<section class="blk vhstock"><div class="sec-h"><h2>${esc(p.title)}</h2><span class="t3 muted">${esc(p.kind === 'van' ? 'Van' : 'Hub shelf · ' + (p.engs.length ? p.engs.join(', ') : 'no engineer at this hub'))} · ${vhUnits(sum(p.parts, x => x.qty))}</span></div>${tbl(VH_HEAD, p.parts.map(x => `<tr><td class="mono">${esc(x.pn)}</td><td>${esc(x.name)}</td><td class="mono">${esc(x.sn)}</td><td class="r">${x.qty}</td></tr>`), p.kind === 'van' ? 'No parts in the van.' : 'No parts on this shelf.')}</section>`).join('') || '<p class="note">No engineers yet.</p>';
+}
+function repVanHub() {
+  const w = vhWhere();
+  return `${xlBtn('vanhub', 'van & hub stock')}
+    <div class="fld"><label class="lbl" for="vh-where">Where</label><select class="inp" id="vh-where" data-sio="vhWhere"><option value="">All vans and hubs</option><option value="vans" ${w === 'vans' ? 'selected' : ''}>Vans (Dubai engineers)</option>${vhHubs().map(h => `<option value="${esc(h)}" ${w === h ? 'selected' : ''}>${esc(HUB_NAME[h] || h)}</option>`).join('')}</select></div>
+    <div class="card">${cardH('Van & hub stock · now', '')}<span class="hint">The parts the engineers have now: each Dubai engineer's van, and the shelf of each hub outside Dubai (engineers there have no van; the shelf is shared by the engineers of that hub).</span></div>
+    <div id="live-vh" class="blk" style="gap:18px">${vhTable()}</div>`;
+}
+async function vhXl() {
+  const rows = [], w = vhWhere();
+  for (const p of vhPlaces()) {
+    const place = p.kind === 'van' ? 'Van · ' + p.title : p.title, engs = p.engs.join(', ');
+    if (!p.parts.length) rows.push([place, engs, '', p.kind === 'van' ? 'No parts in the van' : 'No parts on this shelf', '', 0]);
+    for (const x of p.parts) rows.push([place, engs, x.pn, x.name, x.sn, x.qty]);
+  }
+  return [`SPMS-van-hub-stock-${w || 'all'}-${ymd(Date.now())}.xlsx`, [['Van & hub stock', ['Van or hub', 'Engineers', 'Part Number', 'Description', 'Serial No', 'Quantity'], rows, BOX]]];
 }
 /* ---------- Reports → Free of cost (10 Dec 2026): every part tagged free of cost to the customer, newest first ---------- */
 const FOC_HEAD = ['Tagged on', 'Part Number', 'Description', 'Serial No', 'Customer', 'Location', 'Machine ID', 'Engineer', 'Call Log#', 'Value (AED)', 'Tagged by', 'Note', 'Request'];
@@ -6820,10 +7030,10 @@ function focList() {
 }
 function repFoc() {
   const r = wspRange('focMode'); needJobsFrom(r.start);
-  return `${perPick('focMode', r)}
+  return `<button class="btn" data-a="focExcel">${ic('download', 'sm')}Download Excel · free of cost</button>
+    ${perPick('focMode', r)}
     <div class="card">${cardH('Free of cost · ' + (r.mode === 'all' ? 'all time' : rangeText(r)), allLoaded() ? '' : 'newest requests')}<span class="hint">Every part tagged free of cost to the customer, newest first: by the Workshop Team Leader, or by the Workshop after the repair. The value is the Workshop’s repair cost when it repaired the part, else the part’s price.</span></div>
-    <div id="live-foc" class="blk" style="gap:18px">${focList()}</div>
-    <button class="btn" data-a="focExcel">${ic('download', 'sm')}Download Excel · free of cost</button>`;
+    <div id="live-foc" class="blk" style="gap:18px">${focList()}</div>`;
 }
 let focBusy = false;
 async function focExcel() {
@@ -6851,7 +7061,8 @@ function auditList() {
 }
 function repAudit() {
   const r = wspRange('auditMode');
-  return `<p class="note">Every stock movement and change, newest first: who did it, when, from where to where. Entries can’t be edited.</p>${perPick('auditMode', r)}${searchBox('auditq', 'auditq', 'Search event, part, serial, person, reference', UI.auditq)}<div id="live-audit">${auditList()}</div>${xlBtn('audit', 'audit log')}`;
+  return `${xlBtn('audit', 'audit log')}
+    <p class="note">Every stock movement and change, newest first: who did it, when, from where to where. Entries can’t be edited.</p>${perPick('auditMode', r)}${searchBox('auditq', 'auditq', 'Search event, part, serial, person, reference', UI.auditq)}<div id="live-audit">${auditList()}</div>`;
 }
 let traceSeq = 0;
 async function runTrace() {
@@ -6872,15 +7083,15 @@ function traceList() {
   if (!r.rows.length && !line && !jobs.length) return emptyBox('Nothing found', `No record of serial number ${r.q}.`);
   const last = r.rows[r.rows.length - 1];
   const now = line ? `Now at ${locName(line.loc)}${line.cond ? ' · ' + line.cond : ''}` : last ? ({ Scrapped: 'Scrapped', Consumed: 'Consumed', Installed: `Installed in ${last.to}`, 'Installed from van stock': `Installed in ${last.to}` }[last.t] || `Not in stock · last seen: ${last.t.toLowerCase()} (${locName(last.to)})`) : '';
-  return `<div class="card"><div class="chips">${tag((last || line || {}).pn || '')}<b class="mono">SN ${esc(r.q)}</b></div><ul class="trace">${r.rows.map(e => `<li class="${/Scrapped|Removed from stock/.test(e.t) ? 'bad' : ''}"><div class="t1">${esc(eng(e.t))}</div><div class="t2">${esc(locName(e.from) || '–')} → ${esc(locName(e.to) || '–')}${e.ref ? ' · ' + esc(e.ref) : ''}${e.note ? ' · ' + esc(e.note) : ''}</div><div class="t3">${fmtDT(e.at)} · ${esc(e.by)}</div></li>`).join('')}${now ? `<li class="now"><div class="t1">${esc(now)}</div></li>` : ''}</ul></div>
-    ${jobs.length ? `<section class="blk"><div class="sec-h"><h2>Requests with this serial number</h2></div><div class="jobs">${jobs.map(j => jobRow(j, ME())).join('')}</div></section>` : ''}
-    ${xlBtn('trace', 'serial ' + r.q)}`;
+  return `${xlBtn('trace', 'serial ' + r.q)}
+    <div class="card"><div class="chips">${tag((last || line || {}).pn || '')}<b class="mono">SN ${esc(r.q)}</b></div><ul class="trace">${r.rows.map(e => `<li class="${/Scrapped|Removed from stock/.test(e.t) ? 'bad' : ''}"><div class="t1">${esc(eng(e.t))}</div><div class="t2">${esc(locName(e.from) || '–')} → ${esc(locName(e.to) || '–')}${e.ref ? ' · ' + esc(e.ref) : ''}${e.note ? ' · ' + esc(e.note) : ''}</div><div class="t3">${fmtDT(e.at)} · ${esc(e.by)}</div></li>`).join('')}${now ? `<li class="now"><div class="t1">${esc(now)}</div></li>` : ''}</ul></div>
+    ${jobs.length ? `<section class="blk"><div class="sec-h"><h2>Requests with this serial number</h2></div><div class="jobs">${jobs.map(j => jobRow(j, ME())).join('')}</div></section>` : ''}`;
 }
 function repTrace() {
   if (UI.traceq && (!UI.traceRes || UI.traceRes.q !== normSN(UI.traceq))) setTimeout(runTrace, 0);
   return `${fld('Serial number', `<div class="searchbox">${ic('search')}<input class="inp mono" id="traceq" data-q="traceq" placeholder="e.g. CR19Z1111" value="${esc(UI.traceq || '')}" autocomplete="off" aria-describedby="trace-h"></div>`, '<span id="trace-h">Shows receipts, dispatches, installations, removals, returns, repairs and where it is now.</span>', 'traceq')}<div id="live-trace" aria-live="polite">${traceList()}</div>`;
 }
-const REPORT_FN = { dash: repDash, returns: repReturns, stock: repStock, eng: repEng, moves: repMoves, sio: repStockIo, cons: repCons, cost: repCost, foc: repFoc, wsperf: repWsPerf, wsparts: repWsParts, wsio: repWsIo, trace: repTrace, audit: repAudit };
+const REPORT_FN = { dash: repDash, returns: repReturns, stock: repStock, eng: repEng, moves: repMoves, sio: repStockIo, chg: repChg, vanhub: repVanHub, cons: repCons, cost: repCost, foc: repFoc, wsperf: repWsPerf, wsparts: repWsParts, wsio: repWsIo, trace: repTrace, audit: repAudit };
 
 /* ---------- Download Excel for the reports that had none (16 Dec 2026, Mohamed: the Team Leaders and the Workshop
    Team Leader extract every report for the period they choose). Each file has the report's tables, every row (not only
@@ -6965,7 +7176,7 @@ async function auditXl() {
   const rows = (await ledgerAll()).filter(e => inPer(r, e.at) && (!q || [e.t, e.pn, e.sn, e.from, e.to, e.ref, e.note, e.by].join(' ').toLowerCase().includes(q))).sort((a, b) => b.at - a.at);
   return [`SPMS-audit-log-${perFile(r)}.xlsx`, [['Audit log', LOG_HEAD, rows.map(logRow), BOX]]];
 }
-const REP_XL = { returns: retXl, stock: stockXl, eng: engXl, moves: movXl, cons: consXl, cost: costXl, trace: traceXl, audit: auditXl };
+const REP_XL = { vanhub: vhXl, returns: retXl, stock: stockXl, eng: engXl, moves: movXl, cons: consXl, cost: costXl, trace: traceXl, audit: auditXl };
 let repXlBusy = false;
 async function repExcel(rep) {
   const me = ME(); if (!me || (!['TL', 'MGR'].includes(me.role) && !isWsLead(me) && !stockRep(me, rep))) return toast('Only the Team Leader, the Operations Manager or the Workshop Team Leader can download this.', 'bad');
@@ -6984,7 +7195,7 @@ const REQ_COLS = [
   ['SCN', j => j.scn], ['Machine', j => j.machine], ['Machine SN', j => j.machineSn || ''], ['Model', j => j.model], ['Customer', j => j.customer], ['AMC / lease', j => j.contract], ['Delivery site', j => j.site],
   ['GPS', j => j.gps ? `${(+j.gps.lat).toFixed(6)}, ${(+j.gps.lng).toFixed(6)}` : ''], ['Urgency', j => j.urgency], ['Chargeable', j => j.chargeable ? 'Yes' : ''], ['Chargeable set by', j => j.charge ? `${j.charge.by} · ${isoDT(j.charge.at)}${j.charge.note ? ' · ' + j.charge.note : ''}` : ''], ['Status', j => stLabel(j)], ['Waiting for', j => stWho(j) ? ROLE[stWho(j)] : ''],
   ['Team Leader', j => j.tl ? j.tl.by : ''], ['TL decided', j => j.tl ? isoDT(j.tl.at) : ''], ['TL note', j => j.tl ? j.tl.withdrawNote || j.tl.note : ''], ['Auto-Rep', j => j.auto ? (j.autoApproved ? 'Auto-approved' : 'Needed approval') : ''],
-  ['Dispatched from', j => j.dispatch ? j.dispatch.from : ''], ['Dispatched items', j => j.type === 'ret' ? (j.items || []).map(t => `${t.pn} ${itemTxt(t)}`).join(', ') : j.dispatch ? ((j.dispatch.items || []).map(itemTxt).join(', ') || j.dispatch.sn) : ''], ['Courier', j => j.dispatch ? j.dispatch.courier : ''], ['Delivery method', j => j.dispatch && j.dispatch.delivery ? (j.dispatch.delivery === 'collect' ? 'Engineer collects' : j.dispatch.delivery === 'courier' ? 'Courier · ' + (j.dispatch.company || '') : j.dispatch.delivery === 'drvcour' ? 'Driver & courier · ' + (j.dispatch.company || '') : 'Driver') : ''], ['Driver', j => j.dispatch ? j.dispatch.driver || '' : ''], ['Dispatch ref', j => j.dispatch ? j.dispatch.ref : ''], ['Dispatched', j => j.dispatch ? isoDT(j.dispatch.at) : ''],
+  ['Dispatched from', j => j.dispatch ? j.dispatch.from : ''], ['Dispatched items', j => j.type === 'ret' ? (j.items || []).map(t => `${t.pn} ${itemTxt(t)}`).join(', ') : j.dispatch ? ((j.dispatch.items || []).map(itemTxt).join(', ') || j.dispatch.sn) : ''], ['Courier', j => j.dispatch ? j.dispatch.courier : ''], ['Delivery method', j => j.dispatch && j.dispatch.delivery ? (j.dispatch.delivery === 'collect' ? 'Engineer collects' : j.dispatch.delivery === 'courier' ? 'Courier · ' + (j.dispatch.company || '') : j.dispatch.delivery === 'drvcour' ? 'Driver & courier · ' + (j.dispatch.company || '') : j.dispatch.delivery === 'engcour' ? 'Engineer & courier · ' + (j.dispatch.company || '') : 'Driver') : ''], ['Driver', j => j.dispatch ? j.dispatch.driver || '' : ''], ['Dispatch ref', j => j.dispatch ? j.dispatch.ref : ''], ['Dispatched', j => j.dispatch ? isoDT(j.dispatch.at) : ''],
   ['Back-orders', j => (j.backorders || []).join(', ')], ['Received by tech', j => isoDT(j.receivedAt)], ['Replaced', j => j.use ? (j.use.replaced ? 'Yes' : 'No') : ''],
   ['Removed SN(s)', j => j.use ? ((j.use.units || []).filter(u => u.removedSn || u.removedNoSn).map(u => u.removedSn || 'No SN').join(', ') || j.use.removedSn || (j.use.removedNoSn ? 'No SN' : '')) : ''],
   ['Return type', j => j.ret ? j.ret.type : ''], ['Returned PN', j => j.ret ? j.ret.pn : ''], ['Returned SN', j => j.ret ? snCell(j.ret) : ''], ['Return qty', j => j.ret ? (j.ret.qty || 1) : ''], ['Return due', j => j.ret ? isoDT(j.ret.due) : ''],
@@ -7398,6 +7609,87 @@ function moneyCard(jobs, r, S) {
     </div>
     ${noneNote('Parts are valued at the price on the request (else the parts list); chargeable cases are paid by the customer, so they don’t use the engineer’s budget.')}</div>`;
 }
+
+/* ---------- Where the engineers are (20 Dec 2026, Mohamed) ----------
+   While SPMS is open on an engineer's phone (role Engineer, or Engineer mode), it saves his place every 5 minutes in
+   where/<his staff id>. A web app can't run when SPMS is closed or the phone is locked, so then nothing is sent and the
+   dashboard shows how long ago the last place was. The first time, a note on his screen tells him; after OK the phone
+   asks for location once. Only the Team Leaders and the Operations Manager read the places (firestore.rules), on the
+   dashboard: a map (OpenStreetMap, free) with a pin per engineer and a list with Open in Google Maps. Mohamed's choices:
+   live while SPMS is open; a map inside SPMS; Team Leaders and Operations Manager; old places stay, marked how old. */
+const WHERE_EVERY = 5 * 60000, WHERE_LIVE = 15 * 60000, WHERE_OK = 'spms-where-ok';
+let WHERE = [], whereLast = 0, whereBusy = false;
+const whereAsked = () => { try { return localStorage.getItem(WHERE_OK) === '1'; } catch (e) { return false; } };
+const whereSends = me => !!me && me.role === 'TECH' && api.kind === 'firebase' && !!navigator.geolocation;
+const whereSees = me => !!me && ['TL', 'MGR'].includes(me.role) && api.kind === 'firebase';
+function whereBanner(me) {
+  if (!whereSends(me) || whereAsked()) return '';
+  return `<div class="alert info wrap" id="where-note"><span class="lead info">${ic('pin', 'sm')}</span><div class="main"><b>Your location for the Team Leaders</b><span class="s">While SPMS is open on this phone, it saves where you are every 5 minutes, so the Team Leaders and the Operations Manager can see where the engineers are. Nothing is sent when SPMS is closed. After OK, your phone asks once to allow location.</span></div><button class="btn sm" data-a="whereOk">OK</button></div>`;
+}
+function whereTick(force) {
+  const me = ME();
+  if (!whereSends(me) || !whereAsked() || whereBusy || document.visibilityState !== 'visible') return;
+  if (!force && Date.now() - whereLast < WHERE_EVERY - 5000) return;
+  whereBusy = true; whereLast = Date.now();
+  navigator.geolocation.getCurrentPosition(p => {
+    whereBusy = false; const m = ME(); if (!whereSends(m)) return;
+    const r6 = v => Math.round(v * 1e6) / 1e6;
+    api.set('where', m.id, { sid: m.id, name: m.name, hub: m.hub || '', lat: r6(p.coords.latitude), lng: r6(p.coords.longitude), acc: Math.round(p.coords.accuracy || 0), at: Date.now() }).catch(() => {});
+  }, () => { whereBusy = false; }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });   /* a fresh place each time */
+}
+setInterval(() => whereTick(), 60000);
+document.addEventListener('visibilitychange', () => whereTick());
+/* the Team Leader's and the Operations Manager's dashboard */
+function whereSub() {
+  if (unsubs.where) { try { unsubs.where(); } catch (e) {} delete unsubs.where; }
+  WHERE = [];
+  if (!whereSees(ME())) return;
+  unsubs.where = api.sub('where', { limit: 500 }, list => { WHERE = list.filter(w => isFinite(+w.lat) && isFinite(+w.lng) && w.sid); const c = $('#live-where'); if (c) c.innerHTML = whereBody(); });
+}
+function whereRows() {
+  const S = dashScope();
+  return WHERE.filter(w => S.all || (S.eng ? w.sid === S.eng : w.hub === S.hub)).map(w => Object.assign({}, w, { live: Date.now() - (+w.at || 0) < WHERE_LIVE })).sort((a, b) => (+b.at || 0) - (+a.at || 0));
+}
+/* the map: OpenStreetMap tiles (256 px, Web Mercator) in an SVG of 640 × 360 that scales with the screen */
+const WM_W = 640, WM_H = 360, WM_PAD = 48;
+const wmX = (lng, z) => (lng + 180) / 360 * 256 * 2 ** z;
+const wmY = (lat, z) => { const s = Math.sin(Math.max(-85, Math.min(85, lat)) * Math.PI / 180); return (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * 256 * 2 ** z; };
+/* 21 Dec 2026 (Mohamed): the map shows also before anyone shares a place: then it shows the whole of the UAE (Ras Al
+   Khaimah in the north, the southern border near Liwa, Fujairah in the east, Al Ghuwaifat in the west), with no pins */
+const WHERE_UAE = [{ lat: 26.1, lng: 56.1 }, { lat: 22.6, lng: 55.1 }, { lat: 25.1, lng: 56.4 }, { lat: 24.1, lng: 51.6 }];
+function whereMap(rows) {
+  const fitTo = rows.length ? rows : WHERE_UAE;
+  let z = 15;
+  for (; z > 4; z--) {
+    const xs = fitTo.map(w => wmX(+w.lng, z)), ys = fitTo.map(w => wmY(+w.lat, z));
+    if (Math.max(...xs) - Math.min(...xs) <= WM_W - 2 * WM_PAD && Math.max(...ys) - Math.min(...ys) <= WM_H - 2 * WM_PAD) break;
+  }
+  const xs = fitTo.map(w => wmX(+w.lng, z)), ys = fitTo.map(w => wmY(+w.lat, z));
+  const left = (Math.min(...xs) + Math.max(...xs)) / 2 - WM_W / 2, top = (Math.min(...ys) + Math.max(...ys)) / 2 - WM_H / 2, n = 2 ** z;
+  let tiles = '';
+  for (let tx = Math.floor(left / 256); tx <= Math.floor((left + WM_W) / 256); tx++) for (let ty = Math.floor(top / 256); ty <= Math.floor((top + WM_H) / 256); ty++) {
+    if (ty < 0 || ty >= n) continue;
+    tiles += `<image href="https://tile.openstreetmap.org/${z}/${((tx % n) + n) % n}/${ty}.png" x="${Math.round(tx * 256 - left)}" y="${Math.round(ty * 256 - top)}" width="256" height="256"/>`;
+  }
+  const pins = rows.slice().reverse().map(w => { const x = Math.round(wmX(+w.lng, z) - left), y = Math.round(wmY(+w.lat, z) - top);
+    return `<g class="wpin${w.live ? ' live' : ''}" data-sid="${esc(w.sid)}"><title>${esc(w.name || w.sid)} · ${esc(w.live ? 'live' : rel(+w.at))}</title><circle cx="${x}" cy="${y}" r="11"/><text x="${x + 16}" y="${y + 6}">${esc(String(w.name || w.sid).split(' ')[0])}</text></g>`; }).join('');
+  return `<div class="wmap"><svg viewBox="0 0 ${WM_W} ${WM_H}" role="img" aria-label="Map of where the engineers are" data-z="${z}"><rect width="${WM_W}" height="${WM_H}" class="wbg"/>${tiles}${pins}</svg><a class="wcredit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>`;
+}
+function whereBody() {
+  const rows = whereRows(), S = dashScope();
+  const all = techList().filter(t => S.all || (S.eng ? t.id === S.eng : t.hub === S.hub)), seen = new Set(rows.map(w => w.sid));
+  const none = all.filter(t => !seen.has(t.id)).map(t => t.name).sort();
+  const live = rows.filter(w => w.live).length;
+  return `${whereMap(rows)}${rows.length ? '' : '<p class="note" style="padding:0">No engineer has shared a location yet. It starts when an engineer opens SPMS and taps OK on the location note.</p>'}
+    ${rows.length ? `<div class="wlist">${rows.map(w => `<div class="wrow${w.live ? ' live' : ''}" data-sid="${esc(w.sid)}"><span class="wdot"></span><div class="main"><b>${esc(w.name || w.sid)}</b><span class="s">${esc(HUB_NAME[w.hub] || w.hub || '')}${w.hub ? ' · ' : ''}${w.live ? 'Live' : 'Last seen ' + esc(rel(+w.at))} · ${esc(fmtDT(+w.at))}${+w.acc ? ' · ±' + nf(+w.acc) + ' m' : ''}</span></div><a href="${mapsUrl(w)}" target="_blank" rel="noopener">Open in Google Maps</a></div>`).join('')}</div>` : ''}
+    ${none.length ? `<p class="note" style="padding:0">No location yet: ${esc(none.join(', '))}.</p>` : ''}
+    <p class="note" style="padding:0">Live = SPMS open on his phone in the last 15 minutes (${live} now). A web app can't send a place when SPMS is closed or the phone is locked, so older places show how long ago they were.</p>`;
+}
+function whereCard() {
+  if (!whereSees(ME())) return '';
+  if (!unsubs.where) whereSub();
+  return `<div class="card dcard where-card">${cardH('Where the engineers are', 'live while SPMS is open')}<div id="live-where" class="blk" style="gap:10px">${whereBody()}</div></div>`;
+}
 /* ==========================================================================
    Workshop performance (16 Nov 2026)
    - Part weightage: the points one repaired unit of a part number is worth (settings/wsperf.pts, by part number).
@@ -7539,18 +7831,18 @@ function repWsPerf() {
   const offTxt = t => [t.hol ? `${t.hol} holiday${t.hol === 1 ? '' : 's'}` : '', t.lv ? `${t.lv} leave day${t.lv === 1 ? '' : 's'}` : ''].filter(Boolean).join(', ') || '–';
   const rows = M.rows.map(r => `<tr><td>${esc(r.m.name)}${r.m.lead ? ' <span class="t3 muted">Workshop Team Leader</span>' : ''}${r.m.gone ? ' <span class="t3 muted">(no longer active)</span>' : ''}</td><td class="r">${r.n}</td><td class="r"><b>${ptsTxt(r.points)}</b></td><td class="r">${r.t.base ? ptsTxt(r.t.target) + (custom ? ` <span class="t3 muted">(${ptsTxt(r.t.base)} a week)</span>` : r.t.target !== r.t.base ? ` <span class="t3 muted">of ${ptsTxt(r.t.base)}</span>` : '') : '–'}</td><td>${esc(offTxt(r.t))}</td><td>${resPill(r.res)}</td></tr>`);
   const parts = M.reps.slice().reverse().map(j => `<tr data-a="sheet" data-s="job" data-id="${esc(j.id)}" tabindex="0"><td>${esc(fmtDT(j.ws.doneAt))}</td><td>${esc(wsRep(j).name)}</td><td class="mono">${esc(j.ret.pn)}</td><td>${esc(j.ret.name || partName(j.ret.pn) || '')}</td><td class="mono">${esc(j.ret.sn || (j.ret.noSn ? noSnTxt(repQty(j)) : '× ' + repQty(j)))}</td><td class="mono">${esc(j.machine || '')}</td><td class="r">${ptsTxt(repPts(j))}</td><td class="desc">${wsDescCell(j)}</td></tr>`);   /* Terminal ID and Repair description here too (19 Dec 2026, Mohamed) */
-  return `${nav}<div class="card">${cardH(custom ? 'Period ' + rangeText({ start, end: M.end }) : 'Week ' + rangeText({ start, end: M.end }) + (start === cur ? ' (this week)' : ''), allLoaded() ? '' : 'newest requests')}<span class="hint">Points = the part’s weightage × the quantity, for parts finished as Repaired. They go to the person who started the repair. ${custom ? 'The target is the weekly target × the working days (Monday to Friday) in the period ÷ 5, less 1/5 of it for each leave day or public holiday.' : 'The target is the weekly target less 1/5 for each leave day or public holiday from Monday to Friday.'}</span></div>
+  return `<button class="btn" data-a="wsPerfExcel">${ic('download', 'sm')}Download Excel · ${pername}</button>
+    ${nav}<div class="card">${cardH(custom ? 'Period ' + rangeText({ start, end: M.end }) : 'Week ' + rangeText({ start, end: M.end }) + (start === cur ? ' (this week)' : ''), allLoaded() ? '' : 'newest requests')}<span class="hint">Points = the part’s weightage × the quantity, for parts finished as Repaired. They go to the person who started the repair. ${custom ? 'The target is the weekly target × the working days (Monday to Friday) in the period ÷ 5, less 1/5 of it for each leave day or public holiday.' : 'The target is the weekly target less 1/5 for each leave day or public holiday from Monday to Friday.'}</span></div>
     <div class="kpis">${kpi('Parts repaired', M.n)}${kpi('Points', ptsTxt(M.points))}${kpi('Below target', below, below ? 'bad' : '')}${kpi('Overachieved', over)}</div>
     <section class="blk"><div class="sec-h"><h2>By Workshop member</h2></div>${tbl(['Member', 'Parts repaired', 'Points', 'Target', 'Days off', 'Result'], rows, 'No Workshop members yet.')}</section>
-    <section class="blk"><div class="sec-h"><h2>Parts repaired ${pername}</h2></div>${tbl(['Finished', 'Member', 'Part number', 'Part name', 'Serial / qty', 'Terminal ID', 'Points', 'Repair description'], parts, `No parts repaired ${pername}.`)}</section>
-    <button class="btn" data-a="wsPerfExcel">${ic('download', 'sm')}Download Excel · ${pername}</button>`;
+    <section class="blk"><div class="sec-h"><h2>Parts repaired ${pername}</h2></div>${tbl(['Finished', 'Member', 'Part number', 'Part name', 'Serial / qty', 'Terminal ID', 'Points', 'Repair description'], parts, `No parts repaired ${pername}.`)}</section>`;
 }
 /* ---------- Reports → Repaired parts: every part the Workshop repaired, one row each ---------- */
 /* ---------- the period of a report (14 Dec 2026, Mohamed: every report for any period, not only fixed ones): the same
    choices on every report, and Custom for any From – To (never past today). UI[key] is the choice, UI[key + 'From'] and
    UI[key + 'To'] the custom dates (yyyy-mm-dd). PER_DEF is each report's period before anyone picks one. ---------- */
 const WSP_RANGES = [['7', '7 days'], ['30', '30 days'], ['90', '90 days'], ['month', 'This month'], ['year', 'This year'], ['all', 'All'], ['custom', 'Custom']];
-const PER_DEF = { wspMode: '30', wioMode: '30', sioMode: '30', focMode: '30', slaP: '30', movMode: '30', engrMode: 'all', consMode: 'all', costMode: 'all', retMode: 'all', auditMode: 'all' };
+const PER_DEF = { wspMode: '30', wioMode: '30', sioMode: '30', chgMode: '30', focMode: '30', slaP: '30', movMode: '30', engrMode: 'all', consMode: 'all', costMode: 'all', retMode: 'all', auditMode: 'all' };
 function perCustom(key) {   /* the custom From – To: a missing day is filled in, To is never past today, From never after To */
   const today = dayStart(Date.now());
   let s = fromYmd(UI[key + 'From']), e = fromYmd(UI[key + 'To']);
@@ -7618,12 +7910,12 @@ function wspList() {
 function repWsParts() {
   const r = wspRange(); needJobsFrom(r.start); const people = [...new Map(JOBS.filter(isRepairedJob).map(j => { const r = wsRep(j); return [r.id || r.name, r.name || r.id]; })).entries()].concat(wsMembers().map(m => [m.id, m.name]));
   const opts = [...new Map(people).entries()].sort((a, b) => String(a[1]).localeCompare(String(b[1])));
-  return `${perPick('wspMode', r)}
+  return `<button class="btn" data-a="wsPartsExcel">${ic('download', 'sm')}Download Excel · repaired parts</button>
+    ${perPick('wspMode', r)}
     <div class="two"><div class="fld"><label class="lbl" for="wsp-who">Workshop member</label><select class="inp" id="wsp-who" data-wsp="wspWho"><option value="">Everyone</option>${opts.map(([v, l]) => `<option value="${esc(v)}" ${UI.wspWho === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div>
     <div class="fld"><label class="lbl" for="wsp-q">Search</label><input class="inp" id="wsp-q" data-q="wspq" value="${esc(UI.wspq || '')}" placeholder="Part number, serial, name, customer" autocomplete="off"></div></div>
     <div class="card">${cardH('Repaired parts · ' + (r.mode === 'all' ? 'all time' : rangeText(r)), allLoaded() ? '' : 'newest requests')}<span class="hint">Each part the Workshop finished as Repaired, one row each: from returns, Workshop parts and customer parts.</span></div>
-    <div id="live-wsp" class="blk" style="gap:18px">${wspList()}</div>
-    <button class="btn" data-a="wsPartsExcel">${ic('download', 'sm')}Download Excel · repaired parts</button>`;
+    <div id="live-wsp" class="blk" style="gap:18px">${wspList()}</div>`;
 }
 
 /* ---------- Reports → Workshop in & out (30 Nov 2026): every part that came into the Workshop (accepted) and where it went
@@ -7662,11 +7954,11 @@ function wioList() {
 }
 function repWsIo() {
   const r = wspRange('wioMode'); needJobsFrom(r.start);
-  return `${perPick('wioMode', r)}
+  return `<button class="btn" data-a="wioExcel">${ic('download', 'sm')}Download Excel · Workshop in &amp; out</button>
+    ${perPick('wioMode', r)}
     <div class="fld"><label class="lbl" for="wio-q">Search</label><input class="inp" id="wio-q" data-q="wioq" value="${esc(UI.wioq || '')}" placeholder="Part number, serial, name, person, customer" autocomplete="off"></div>
     <div class="card">${cardH('Workshop in & out · ' + (r.mode === 'all' ? 'all time' : rangeText(r)), allLoaded() ? '' : 'newest requests')}<span class="hint">Each part the Workshop accepted in this period, went out in this period, or still has, one row each: when it came in, who accepted it, who repaired it, and where it went. Then each spare part taken from stock or the scrap pool for a repair.</span></div>
-    <div id="live-wio" class="blk" style="gap:18px">${wioList()}</div>
-    <button class="btn" data-a="wioExcel">${ic('download', 'sm')}Download Excel · Workshop in &amp; out</button>`;
+    <div id="live-wio" class="blk" style="gap:18px">${wioList()}</div>`;
 }
 
 /* ---------- Excel ---------- */
@@ -7913,7 +8205,7 @@ function slaAlts(j, me) {
 function slaAltForm(j, me, d) {
   const x = slaOf(j), boss = slaBoss(j, me), h = x && x.hold;
   const none = t => ({ title: t, form: box('<p style="margin:0">This changed meanwhile. Close and reopen the request.</p>'), op: null });
-  const what = x ? `<b>${esc(x.step.label)}</b> (${esc(ROLE[x.who] || x.step.who)})` : '';
+  const what = x ? `<b>${esc(x.step.label)}</b> (${esc(x.who === 'CARRIER' ? ROLE.TECH : ROLE[x.who] || x.step.who)})` : '';
   switch (d.alt) {
     case 'hold':
       if (!x || h) return none('Hold');
@@ -8026,6 +8318,7 @@ async function saveSla(d) {
 /* ---------- Reports → SLA ---------- */
 function slaWho(j, x) {
   if (x.who === 'TECH') return j.techName || 'Engineer';
+  if (x.who === 'CARRIER') return (j.dispatch && j.dispatch.carrier) || 'Engineer';   /* Engineer & courier (27 Dec 2026) */
   if (x.who === 'TM') return 'Technical Manager';
   const o = stepOwner(j); return (o && o.name) || `${ROLE[x.who] || x.step.who} · ${HUB_NAME[jobHub(j)] || jobHub(j)}`;
 }
@@ -8044,7 +8337,8 @@ function repSla() {
   const byPer = group(done, e => e.byId || e.by, e => e.by + (e.role ? ' · ' + e.role : '')).sort((a, b) => (b.n - b.ok) - (a.n - a.ok) || b.n - a.n);
   const byHub = group(done, e => e.hub, (e, k) => HUB_NAME[k] || k).sort((a, b) => b.n - a.n);
   const cols = ['', 'Done', 'Late', 'On time'];
-  return `<div class="card"><span class="hint">${mode}</span></div>
+  return `<button class="btn sec block" data-a="slaxl">${ic('download', 'sm')}Download Excel · SLA</button>
+    <div class="card"><span class="hint">${mode}</span></div>
     <div class="kpis">${kpi('Late now', late.length, late.length ? 'bad' : '')}${kpi('Due today', dueT.length)}${kpi('On hold', held.length)}${kpi(`On time · ${r.mode === 'custom' ? 'your dates' : per.replace(/^last /, '')}`, pct({ n: done.length, ok }))}</div>
     ${asks.length ? `<section class="blk"><div class="sec-h"><h2>Hold requests</h2></div><div class="list">${asks.map(row).join('')}</div></section>` : ''}
     <section class="blk"><div class="sec-h"><h2>Late now</h2><span class="t3 muted">open requests</span></div>${late.length ? `<div class="list">${late.map(row).join('')}</div>` : '<p class="note">No step is late.</p>'}</section>
@@ -8053,7 +8347,6 @@ function repSla() {
     <div class="card">${cardH('On time by step', allLoaded() ? per : `${per} · newest requests`)}${tbl(['Step', 'Done', 'Late', 'On time'], bySt.map(pctRow), 'No steps done in this period yet.')}</div>
     <div class="card">${cardH('On time by person', per)}${tbl(['Person'].concat(cols.slice(1)), byPer.map(pctRow), 'No steps done in this period yet.')}</div>
     <div class="card">${cardH('On time by hub', per)}${tbl(['Hub'].concat(cols.slice(1)), byHub.map(pctRow), 'No steps done in this period yet.')}</div>
-    <button class="btn sec block" data-a="slaxl">${ic('download', 'sm')}Download Excel · SLA</button>
     <span class="hint">Working days, Monday to Friday, less the public holidays. A step done after its due day counts as late; a step on an approved hold counts as on time. Steps are recorded from the day the SLA update was published.</span>`;
 }
 /* the dashboard: one line with the SLA now */
@@ -8924,7 +9217,7 @@ async function fbSignInTry(email, pw) {
   if (builtinTL(email) || builtinMgr(email)) throw E('Wrong password. First time in SPMS? Tap Get a password by email to set your password.');
   throw mapAuthErr(first);
 }
-function resetData() { unsubAll(); BUDGETS = {}; JOBS = []; JOBS_OPEN = []; JOBS_RECENT = []; ARCHIVE = null; ALL_LOADED = false; LINES = []; PARTS = {}; ADJ = []; LEGACY = []; UI.loaded = false; UI.ledger = null; UI.traceRes = null; }
+function resetData() { unsubAll(); BUDGETS = {}; JOBS = []; JOBS_OPEN = []; JOBS_RECENT = []; JOBS_CARRY = []; ARCHIVE = null; ALL_LOADED = false; LINES = []; PARTS = {}; ADJ = []; LEGACY = []; UI.loaded = false; UI.ledger = null; UI.traceRes = null; }
 /* Open fast (15 Nov 2026). A read from the server waits for the connection to Firebase, which on a phone that has just
    started SPMS (the Android app always starts fresh) can take 10 seconds or more. After 2.5 seconds SPMS uses the copy
    saved on this phone, if there is one, and opens; the server's answer still comes and is checked then (server = that
@@ -9070,6 +9363,9 @@ const A = {
   wioExcel() { wioExcel(); },
   sioMode(ds) { perSet('sioMode', ds.v); },
   focMode(ds) { perSet('focMode', ds.v); },   /* Free of cost (10 Dec 2026) */
+  chgMode(ds) { perSet('chgMode', ds.v); },   /* Chargeable cases (20 Dec 2026) */
+  chgExcel() { chgExcel(); },
+  whereOk() { try { localStorage.setItem(WHERE_OK, '1'); } catch (e) {} render(); whereTick(true); },   /* the engineer read the location note (20 Dec 2026) */
   focExcel() { focExcel(); },
   sioExcel() { sioExcel(); },
   wsPerfExcel() { wsPerfExcel(); },
@@ -9238,6 +9534,7 @@ function liveSearch(k) {
   else if (k === 'wspq') { const c = $('#live-wsp'); if (c) c.innerHTML = wspList(); }
   else if (k === 'wioq') { const c = $('#live-wio'); if (c) c.innerHTML = wioList(); }
   else if (k === 'sioq') { const c = $('#live-sio'); if (c) c.innerHTML = sioList(); }
+  else if (k === 'chgq') { const c = $('#live-chg'); if (c) c.innerHTML = chgTable(); }
 }
 document.addEventListener('input', e => {
   const el = e.target; if (!el.dataset) return;
